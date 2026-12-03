@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel Labs · The cyber security knowledge hub &amp; security services</title>
+<meta name="description" content="Sentinel Labs: an encyclopedia of cyber attacks, malware and incidents, a learning path from basics to deep theory, cyber security careers, free tools, and expert security services from VAPT to forensics.">
+<meta name="theme-color" content="#04070D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ================= SENTINEL LABS PALETTE (colour psychology) =================
+   Void black #04070D / deep navy – authority, depth, seriousness. Lets signals glow.
+   Electric cyan #00E5FF – technology, clarity, trust. Our brand and primary actions.
+   Signal green #3DFFA2 – "secure", healthy, verified. Used for good states.
+   Threat red #FF3B5C – danger and urgency. Used ONLY for threats and the emergency hotline.
+   Amber #FFB020 – caution / medium severity.   Violet #A78BFA – nation-state / most advanced. */
+:root{--bg:#04070D;--bg2:#070D18;--panel:#0A1322;--panel2:#0E1A2E;--line:rgba(0,229,255,.13);--line2:rgba(255,255,255,.08);
+--cyan:#00E5FF;--cyan2:#00B8D4;--green:#3DFFA2;--red:#FF3B5C;--amber:#FFB020;--violet:#A78BFA;--ink:#E6F1FF;--ink2:#8FA3BF;--ink3:#5D708C;
+--d:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--d);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{display:block}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.mono{font-family:var(--m)}
+.kick{font-family:var(--m);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.kick::before{content:"// "}
+.h2{font-weight:700;font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 14px}
+.h2 em{font-style:normal;color:var(--cyan)}
+.lede{color:var(--ink2);font-size:18px;max-width:64ch}
+section{padding:96px 0;position:relative;border-top:1px solid var(--line2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:10px;font-weight:600;font-size:15.5px;border:0;transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-c{background:var(--cyan);color:#001419;box-shadow:0 0 0 1px rgba(0,229,255,.4),0 12px 34px -12px rgba(0,229,255,.7)}
+.btn-c:hover{background:#5CF0FF}
+.btn-o{background:rgba(0,229,255,.06);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(0,229,255,.45)}
+.btn-o:hover{background:rgba(0,229,255,.14)}
+.btn-r{background:var(--red);color:#fff;box-shadow:0 12px 30px -12px rgba(255,59,92,.8)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--panel);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--ink2);transition:.15s}
+.chip:hover{border-color:rgba(0,229,255,.4);color:var(--ink)}
+.chip[aria-pressed=true]{background:rgba(0,229,255,.12);border-color:var(--cyan);color:var(--cyan)}
+.chip small{font-family:var(--m);font-size:11.5px;opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.lv{font-family:var(--m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.lv1{background:rgba(61,255,162,.12);color:var(--green)}.lv2{background:rgba(0,229,255,.12);color:var(--cyan)}.lv3{background:rgba(255,176,32,.13);color:var(--amber)}.lv4{background:rgba(167,139,250,.15);color:var(--violet)}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px}
+.search input{flex:1;background:none;border:0;outline:none;font-size:15.5px;min-width:0}
+.search svg{width:18px;height:18px;flex:none;color:var(--ink3)}
+.count{font-family:var(--m);font-size:13px;color:var(--ink3);margin:18px 0 12px}
+
+/* emergency bar + nav */
+.sos{background:linear-gradient(90deg,rgba(255,59,92,.18),rgba(255,59,92,.06));border-bottom:1px solid rgba(255,59,92,.3);font-size:13.5px;text-align:center;padding:8px 12px;color:#FFD3DB}
+.sos b{color:#fff}.sos a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.sos i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;animation:blink 1.4s infinite;vertical-align:1px}
+@keyframes blink{50%{opacity:.25}}
+.nav{position:sticky;top:0;z-index:50;background:rgba(4,7,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.logo b{color:var(--cyan);font-weight:700}
+.links{display:flex;gap:22px;font-size:14.5px;color:var(--ink2)}
+.links a:hover{color:var(--cyan)}
+.nav .btn{height:42px;padding:0 18px;font-size:14.5px}
+.burger{display:none;background:none;border:0;width:42px;height:42px}
+@media (max-width:1120px){.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(4,7,13,.98);padding:4px 20px 14px;border-bottom:1px solid var(--line2)}.links.open{display:flex}.links a{padding:13px 0;border-bottom:1px solid var(--line2)}.burger{display:block}}
+@media (max-width:520px){.nav .btn{display:none}}
+
+/* hero */
+.hero{border-top:0;padding:80px 0 70px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 70% 0%,rgba(0,229,255,.14),transparent 60%),radial-gradient(ellipse 50% 50% at 0% 100%,rgba(167,139,250,.1),transparent 60%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 75%)}
+.hero .wrap{position:relative}
+.tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--m);font-size:13px;color:var(--green);border:1px solid rgba(61,255,162,.3);background:rgba(61,255,162,.06);border-radius:99px;padding:6px 14px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero h1{font-weight:700;font-size:clamp(42px,6.4vw,88px);line-height:.98;letter-spacing:-.035em;margin:22px 0 20px;max-width:15ch}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{font-size:19px}
+.gsearch{position:relative;max-width:760px;margin-top:34px}
+.gsearch .search{height:62px;border-radius:14px;border-color:rgba(0,229,255,.4);box-shadow:0 0 0 6px rgba(0,229,255,.06),0 20px 60px -30px rgba(0,229,255,.6)}
+.gsearch .search input{font-size:17px}
+.gsearch kbd{font-family:var(--m);font-size:12px;color:var(--ink3);border:1px solid var(--line2);border-radius:6px;padding:2px 7px}
+.results{position:absolute;left:0;right:0;top:70px;background:var(--panel);border:1px solid var(--line);border-radius:14px;max-height:420px;overflow:auto;z-index:20;display:none;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+.results.open{display:block}
+.results button{display:grid;grid-template-columns:92px 1fr;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line2);padding:12px 16px}
+.results button:hover,.results button.act{background:rgba(0,229,255,.07)}
+.results .t{font-family:var(--m);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);padding-top:3px}
+.results b{display:block;font-weight:600}
+.results small{color:var(--ink2);font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.results .none{padding:16px;color:var(--ink2)}
+.try{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--ink3)}
+.try button{background:none;border:1px dashed var(--line);border-radius:99px;padding:4px 12px;color:var(--ink2);font-size:13px}
+.try button:hover{color:var(--cyan);border-color:var(--cyan)}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:16px;overflow:hidden;margin-top:56px}
+.kpis a{background:rgba(10,19,34,.85);padding:18px 18px 16px;transition:background .2s}
+.kpis a:hover{background:var(--panel2)}
+.kpis b{display:block;font-family:var(--m);font-size:30px;font-weight:700;color:var(--cyan);line-height:1.1}
+.kpis span{font-size:13.5px;color:var(--ink2)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* threat map */
+#map{background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(0,229,255,.08),transparent 70%),var(--bg)}
+.mhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.sim{display:inline-flex;align-items:center;gap:8px;font-family:var(--m);font-size:12px;color:var(--amber);border:1px solid rgba(255,176,32,.4);background:rgba(255,176,32,.08);border-radius:8px;padding:6px 12px}
+.mgrid{display:grid;grid-template-columns:1fr 300px;gap:16px;margin-top:30px}
+.mapbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:2.1/1}
+.mapbox canvas{position:absolute;inset:0;width:100%;height:100%}
+.mapbox .legend{position:absolute;left:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.mapbox .legend button{font-family:var(--m);font-size:11.5px;border:1px solid var(--line2);background:rgba(4,7,13,.75);border-radius:6px;padding:4px 9px;display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.mapbox .legend button i{width:8px;height:8px;border-radius:50%}
+.mapbox .legend button[aria-pressed=false]{opacity:.4}
+.mapbox .wm{position:absolute;right:12px;top:12px;font-family:var(--m);font-size:11px;color:var(--amber);background:rgba(4,7,13,.75);border:1px solid rgba(255,176,32,.35);border-radius:6px;padding:4px 9px}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:16px}
+.panel h4{font-family:var(--m);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:500}
+.ctr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctr div{font-family:var(--m);font-size:12px;color:var(--ink2)}
+.ctr b{display:block;font-size:20px;color:var(--ink)}
+.feed{list-style:none;font-family:var(--m);font-size:12px;display:grid;gap:6px;max-height:252px;overflow:hidden}
+.feed li{display:grid;grid-template-columns:60px 1fr;gap:6px;color:var(--ink2);animation:fin .4s}
+.feed li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed li b{font-weight:500}
+@keyframes fin{from{opacity:0;transform:translateY(-6px)}}
+.live{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--ink2)}
+.live a{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;color:var(--cyan)}
+.live a:hover{background:rgba(0,229,255,.08)}
+@media (max-width:960px){.mgrid{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.side{grid-template-columns:minmax(0,1fr)}.mapbox{aspect-ratio:auto}.mapbox canvas{position:relative;display:block;height:62vw}.mapbox .legend{position:static;padding:10px;border-top:1px solid var(--line2)}}
+
+/* encyclopedia */
+.ftools{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:30px;align-items:center}
+.levels{display:flex;gap:6px;flex-wrap:wrap}
+.dchips{margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);transition:border-color .2s,box-shadow .2s;min-width:0}
+.card:hover{border-color:rgba(0,229,255,.35)}
+.card.hl{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.2)}
+.card summary{list-style:none;cursor:pointer;padding:16px 18px;display:block}
+.card summary::-webkit-details-marker{display:none}
+.card .top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.card .dom{font-family:var(--m);font-size:11.5px;color:var(--ink3)}
+.card h3{font-size:18px;font-weight:600;line-height:1.3}
+.card p{color:var(--ink2);font-size:14.5px;margin-top:6px}
+.card .more{padding:0 18px 16px;font-size:14.5px}
+.card .more b{display:block;font-family:var(--m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:10px 0 4px;font-weight:500}
+.card .ref{font-family:var(--m);font-size:12px;color:var(--ink3);margin-top:10px}
+.card summary .hint{font-family:var(--m);font-size:11.5px;color:var(--cyan);margin-top:8px;display:block}
+.card[open] summary .hint{display:none}
+.showmore{text-align:center;margin-top:18px}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.ftools{grid-template-columns:minmax(0,1fr)}}
+
+/* malware */
+.mcats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:30px}
+.mcats button{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:14px 10px;text-align:center;transition:.15s}
+.mcats button:hover{border-color:rgba(255,59,92,.45)}
+.mcats button[aria-pressed=true]{border-color:var(--red);background:rgba(255,59,92,.08);box-shadow:0 0 0 3px rgba(255,59,92,.15)}
+.mcats i{font-style:normal;font-size:24px;display:block}
+.mcats b{display:block;font-size:13.5px;font-weight:600;line-height:1.25;margin-top:6px}
+.mcats small{font-family:var(--m);font-size:11px;color:var(--ink3)}
+.mdetail{margin-top:18px;display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.mdetail .panel{padding:22px}
+.mdetail h3{font-size:28px;font-weight:700;display:flex;gap:12px;align-items:center}
+.mdetail dl{display:grid;gap:12px;margin-top:14px}
+.mdetail dt{font-family:var(--m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.mdetail dd{color:var(--ink2)}
+.fam{list-style:none;display:grid;gap:8px;max-height:430px;overflow:auto;padding-right:4px}
+.fam li{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.fam li b{font-weight:600}
+.fam li span{font-family:var(--m);font-size:12px;color:var(--amber);margin-left:6px}
+.fam li p{font-size:14px;color:var(--ink2);margin-top:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+.tbl th{font-family:var(--m);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--ink2)}
+.tbl td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+.tbl tr.hl td{background:rgba(0,229,255,.08)}
+.tblwrap{overflow:auto;max-height:560px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);padding:0 6px}
+@media (max-width:1100px){.mcats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:860px){.mdetail{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.mcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* incidents */
+.tl{position:relative;margin-top:30px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--red))}
+.ev{position:relative;margin-bottom:14px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:16px 18px}
+.ev::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.ev.hl{border-color:var(--cyan)}
+.ev .y{font-family:var(--m);color:var(--red);font-weight:700;margin-right:10px}
+.ev h3{display:inline;font-size:19px;font-weight:600}
+.ev .meta{font-family:var(--m);font-size:12px;color:var(--ink3);margin:4px 0 8px}
+.ev p{color:var(--ink2);font-size:15px}
+.ev .les{margin-top:8px;font-size:14.5px;color:var(--green)}
+.ev .les::before{content:"Lesson → ";font-family:var(--m);font-size:12px;color:var(--ink3)}
+
+/* learn */
+.ladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:30px}
+.ladder button{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 10px;text-align:left;position:relative;overflow:hidden}
+.ladder button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--w);background:linear-gradient(90deg,var(--green),var(--cyan))}
+.ladder button[aria-pressed=true]{border-color:var(--cyan);background:rgba(0,229,255,.08)}
+.ladder small{font-family:var(--m);font-size:11px;color:var(--ink3);display:block}
+.ladder b{font-size:14.5px;line-height:1.25;display:block;margin-top:2px}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.lc{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:20px}
+.lc.hl{border-color:var(--cyan)}
+.lc h3{font-size:20px;font-weight:600;margin-bottom:6px}
+.lc p{color:var(--ink2);font-size:15px}
+.lc ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+.lc li{font-size:14.5px;padding-left:18px;position:relative}
+.lc li::before{content:"▸";position:absolute;left:0;color:var(--cyan)}
+.gloss{margin-top:46px}
+.glist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.glist div{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.glist div.hl{border-color:var(--cyan)}
+.glist b{color:var(--cyan);font-family:var(--m);font-size:14px}
+.glist p{font-size:14px;color:var(--ink2);margin-top:3px}
+@media (max-width:1000px){.ladder{grid-template-columns:repeat(4,minmax(0,1fr))}.glist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.lgrid,.glist{grid-template-columns:minmax(0,1fr)}}
+
+/* careers */
+.path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
+.col h4{font-family:var(--m);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:8px 4px;border-bottom:2px solid var(--c);margin-bottom:10px}
+.col h4 span{color:var(--c)}
+.role{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;font-weight:500;line-height:1.3;transition:.15s}
+.role small{display:block;font-family:var(--m);font-size:11px;color:var(--ink3);margin-top:3px;font-weight:400}
+.role:hover{border-color:rgba(0,229,255,.4)}
+.role[aria-pressed=true]{border-color:var(--cyan);background:rgba(0,229,255,.1)}
+.rdetail{margin-top:16px;background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(167,139,250,.06));border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.rdetail h3{font-size:26px;font-weight:700;line-height:1.15}
+.rdetail .meta{font-family:var(--m);font-size:12.5px;color:var(--cyan);margin:6px 0 10px}
+.rdetail p{color:var(--ink2)}
+.rdetail dt{font-family:var(--m);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-top:10px}
+.rdetail dd{color:var(--ink)}
+@media (max-width:1000px){.path{grid-template-columns:repeat(3,minmax(0,1fr))}.rdetail{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.path{grid-template-columns:minmax(0,1fr)}}
+
+/* services */
+#services{background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(0,229,255,.1),transparent 70%),var(--bg)}
+.plat{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px;align-items:center}
+.plat h3{font-size:28px;font-weight:700;line-height:1.15}
+.plat p{color:var(--ink2);margin-top:8px}
+.pstat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pstat div{border:1px solid var(--line2);border-radius:14px;padding:16px;background:var(--bg2)}
+.pstat b{display:block;font-family:var(--m);font-size:32px;color:var(--green)}
+.pstat span{font-size:13.5px;color:var(--ink2)}
+.sgroups{margin-top:30px;display:grid;gap:26px}
+.sg h3{font-size:20px;font-weight:600;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.sg h3 small{font-family:var(--m);font-size:12px;color:var(--ink3);font-weight:400}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.svc{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
+.svc.hl,.svc.on{border-color:var(--cyan)}
+.svc.on{background:rgba(0,229,255,.07)}
+.svc b{font-weight:600;line-height:1.3}
+.svc p{font-size:14px;color:var(--ink2);flex:1}
+.svc button{align-self:flex-start;margin-top:6px;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--cyan)}
+.svc.on button{background:var(--cyan);color:#001419;border-color:var(--cyan)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;counter-reset:s}
+.steps div{border:1px solid var(--line2);border-radius:14px;padding:18px;background:var(--panel)}
+.steps div::before{counter-increment:s;content:"0" counter(s);font-family:var(--m);color:var(--cyan);font-size:13px}
+.steps b{display:block;font-size:17px;margin:6px 0 4px}
+.steps p{font-size:14px;color:var(--ink2)}
+.reqbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:60;background:var(--panel2);border:1px solid var(--cyan);border-radius:14px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 20px 60px -10px rgba(0,0,0,.8);transition:transform .3s;max-width:calc(100% - 24px)}
+.reqbar{visibility:hidden}.reqbar.show{transform:translate(-50%,0);visibility:visible}
+.reqbar span{font-size:14.5px;white-space:nowrap}
+.reqbar .btn{height:42px}
+@media (max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.plat{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.sgrid,.steps{grid-template-columns:minmax(0,1fr)}.pstat{grid-template-columns:1fr 1fr 1fr}.pstat b{font-size:24px}}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.tool{background:var(--panel);border:1px solid var(--line2);border-radius:18px;padding:22px}
+.tool h3{font-size:19px;font-weight:600}
+.tool p.d{font-size:14px;color:var(--ink2);margin:4px 0 14px}
+.tool input,.tool textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--m);font-size:14px;outline:none}
+.tool input:focus,.tool textarea:focus{border-color:var(--cyan)}
+.meter{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin:12px 0 8px}
+.meter i{display:block;height:100%;width:0;transition:width .3s,background .3s}
+.out{font-family:var(--m);font-size:12.5px;color:var(--ink2);word-break:break-all;margin-top:10px;background:var(--bg2);border-radius:10px;padding:10px;min-height:42px}
+.tool .row{display:flex;gap:8px;margin-top:8px}
+.tool .row button{flex:1;background:rgba(0,229,255,.08);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--cyan)}
+@media (max-width:1000px){.tools{grid-template-columns:minmax(0,1fr)}}
+
+/* final + footer */
+.final{text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(255,59,92,.15),transparent 70%),var(--bg)}
+.final .lede{margin:0 auto}
+.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+footer{border-top:1px solid var(--line2);padding:46px 0 30px;color:var(--ink2);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer nav{display:grid;grid-template-columns:repeat(3,auto);gap:8px 28px}
+footer nav a:hover{color:var(--cyan)}
+footer .bot{margin-top:30px;padding-top:20px;border-top:1px solid var(--line2);font-size:13px;color:var(--ink3)}
+footer .bot a{color:var(--cyan)}
+
+dialog{margin:auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);padding:26px;width:min(560px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(2,4,8,.75);backdrop-filter:blur(3px)}
+dialog h3{font-size:24px;font-weight:700}
+dialog ul{margin:12px 0 16px 18px;color:var(--ink2);font-size:14.5px}
+dialog label{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
+dialog input,dialog textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
+dialog .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+dialog .row .btn{flex:1}
+dialog .x{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--line2);border-radius:50%;width:36px;height:36px}
+</style>
+</head>
+<body>
+
+<div class="sos"><i></i><b>Under attack right now?</b> Call our 24/7 incident response line: <a href="#" id="sosTel">+94 7X XXX XXXX</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Sentinel Labs home"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2l12 5v8c0 8-5.4 13.4-12 15-6.6-1.6-12-7-12-15V7z" stroke="#00E5FF" stroke-width="1.8"/><circle cx="16" cy="15" r="5" stroke="#3DFFA2" stroke-width="1.8"/><circle cx="16" cy="15" r="1.8" fill="#3DFFA2"/><path d="M16 4v4M16 22v4M6 15h4M22 15h4" stroke="#00E5FF" stroke-width="1.4" opacity=".6"/></svg><span>Sentinel <b>Labs</b></span></a>
+    <nav class="links" id="links"><a href="#map">Threat map</a><a href="#attacks">Attacks</a><a href="#malware">Malware</a><a href="#incidents">Incidents</a><a href="#learn">Learn</a><a href="#careers">Careers</a><a href="#tools">Tools</a><a href="#services">Services</a></nav>
+    <a class="btn btn-c" href="#services">Get protected</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E6F1FF" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="tag"><i></i>Cyber security knowledge hub · Research · Services</span>
+    <h1>Know every threat. <em>Defend what matters.</em></h1>
+    <p class="lede">From "what is cyber security?" to post-quantum cryptanalysis. Explore attacks across every domain, malware families, history's biggest incidents and every career path. When you need experts, Sentinel Labs is here to protect you.</p>
+    <div class="gsearch">
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" placeholder="Search attacks, malware, incidents, jobs, terms…" autocomplete="off" aria-label="Search the knowledge hub" aria-controls="gres"><kbd>/</kbd></label>
+      <div class="results" id="gres" role="listbox"></div>
+    </div>
+    <div class="try">Try: <button>ransomware</button><button>SQL injection</button><button>WannaCry</button><button>penetration tester</button><button>zero trust</button><button>post-quantum</button></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="mhead"><div><p class="kick">Global threat map</p><h2 class="h2">The world, <em>under attack.</em></h2><p class="lede">Every second, attacks cross the globe: phishing, malware, DDoS, exploits and brute-force attempts. This map shows what that activity looks like.</p></div>
+      <span class="sim">⚠ Simulated visualisation, not live data</span></div>
+    <div class="mgrid">
+      <div class="mapbox"><canvas id="mapc" aria-label="Animated simulated map of cyber attacks between world cities"></canvas><span class="wm">SIMULATION</span><div class="legend" id="legend"></div></div>
+      <div class="side">
+        <div class="panel"><h4>Simulated events this session</h4><div class="ctr" id="ctr"></div></div>
+        <div class="panel" style="flex:1"><h4>Event feed</h4><ul class="feed" id="feed"></ul></div>
+      </div>
+    </div>
+    <p class="live">Want real telemetry? See live maps from security vendors:
+      <a href="https://cybermap.kaspersky.com/" target="_blank" rel="noopener">Kaspersky Cybermap ↗</a>
+      <a href="https://threatmap.checkpoint.com/" target="_blank" rel="noopener">Check Point ↗</a>
+      <a href="https://threatmap.fortiguard.com/" target="_blank" rel="noopener">Fortinet ↗</a>
+      <a href="https://livethreatmap.radware.com/" target="_blank" rel="noopener">Radware ↗</a></p>
+  </div>
+</section>
+
+<section id="attacks">
+  <div class="wrap">
+    <p class="kick">Attack encyclopedia</p>
+    <h2 class="h2">Every kind of attack, <em>explained.</em></h2>
+    <p class="lede">Browse attack techniques across 16 domains, from simple phishing to nation-state supply-chain operations. Each one tells you how it works and how to defend against it.</p>
+    <div class="ftools"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="aq" placeholder="Filter attacks…" aria-label="Filter attacks"></label>
+      <div class="levels" id="alevels"></div></div>
+    <div class="chips dchips" id="adoms"></div>
+    <p class="count" id="acount"></p>
+    <div class="cards" id="acards"></div>
+    <div class="showmore" id="amore"></div>
+  </div>
+</section>
+
+<section id="malware">
+  <div class="wrap">
+    <p class="kick">Malware library</p>
+    <h2 class="h2">Know your <em>malware.</em></h2>
+    <p class="lede">Every major category of malicious software, how it spreads, how to stop it, and the famous families and incidents behind each one.</p>
+    <div class="mcats" id="mcats"></div>
+    <div class="mdetail" id="mdetail"></div>
+    <h3 style="font-size:22px;margin:44px 0 6px">All notable malware families</h3>
+    <div class="ftools" style="margin-top:12px"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" placeholder="Search malware families…" aria-label="Search malware families"></label><span class="count" id="mcount" style="margin:0"></span></div>
+    <div class="tblwrap" style="margin-top:12px"><table class="tbl"><thead><tr><th data-s="0">Name ↕</th><th data-s="1">Category ↕</th><th data-s="2">First seen ↕</th><th>What it did</th></tr></thead><tbody id="mtbody"></tbody></table></div>
+  </div>
+</section>
+
+<section id="incidents">
+  <div class="wrap">
+    <p class="kick">Incident timeline</p>
+    <h2 class="h2">History's biggest <em>cyber incidents.</em></h2>
+    <p class="lede">From the Morris worm in 1988 to today's ransomware and state operations. Each incident comes with the lesson defenders took from it.</p>
+    <div class="chips" id="ifilt" style="margin-top:28px"></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section id="learn">
+  <div class="wrap">
+    <p class="kick">Learning path</p>
+    <h2 class="h2">From first steps to <em>deep theory.</em></h2>
+    <p class="lede">A seven-level ladder. Start with "what is cyber security?" and climb all the way to formal security models and lattice-based cryptography.</p>
+    <div class="ladder" id="ladder"></div>
+    <div class="lgrid" id="lgrid"></div>
+    <div class="gloss">
+      <p class="kick">Glossary</p>
+      <h3 style="font-size:28px;font-weight:700;margin:8px 0 12px">Cyber security A–Z</h3>
+      <label class="search" style="max-width:520px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="glq" placeholder="Find a term…" aria-label="Search glossary"></label>
+      <div class="glist" id="glist"></div>
+    </div>
+  </div>
+</section>
+
+<section id="careers">
+  <div class="wrap">
+    <p class="kick">Careers</p>
+    <h2 class="h2">Your path, <em>from first job to CISO.</em></h2>
+    <p class="lede">Explore cyber security roles from entry level to executive. Pick a track to see how careers grow, then tap a role for what it involves, the skills it needs and the certifications that help.</p>
+    <div class="chips" id="tracks" style="margin-top:28px"></div>
+    <div class="path" id="path"></div>
+    <div class="rdetail" id="rdetail"></div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <p class="kick">Free tools</p>
+    <h2 class="h2">Try security <em>yourself.</em></h2>
+    <p class="lede">Everything runs inside your browser. Nothing you type is sent anywhere.</p>
+    <div class="tools">
+      <div class="tool"><h3>Password strength</h3><p class="d">Estimates entropy and time to crack offline at ten billion guesses per second.</p>
+        <input id="pw" type="password" placeholder="Type a password to test" autocomplete="off" aria-label="Password to test">
+        <div class="meter"><i id="pwm"></i></div><div class="out" id="pwo">Waiting for input…</div></div>
+      <div class="tool"><h3>Hash generator</h3><p class="d">See how SHA-256 and SHA-1 turn any text into a fixed fingerprint. Change one letter and everything changes.</p>
+        <textarea id="hin" rows="3" placeholder="Type any text" aria-label="Text to hash">Sentinel Labs</textarea><div class="out" id="hout"></div></div>
+      <div class="tool"><h3>Encoder / decoder</h3><p class="d">Base64 and URL encoding: not encryption! Attackers use encoding to hide payloads.</p>
+        <textarea id="ein" rows="3" placeholder="Type text or encoded data" aria-label="Text to encode or decode">hello world</textarea>
+        <div class="row"><button data-e="b64e">Base64 encode</button><button data-e="b64d">Base64 decode</button></div>
+        <div class="row"><button data-e="urle">URL encode</button><button data-e="urld">URL decode</button></div><div class="out" id="eout"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <p class="kick">Services</p>
+    <h2 class="h2">Expert protection, <em>in every domain.</em></h2>
+    <p class="lede">From a single penetration test to a full 24/7 security operation. Add the services you need to your request and our team will put together a proposal.</p>
+    <div class="plat">
+      <div><span class="tag" style="color:var(--cyan);border-color:var(--line);background:rgba(0,229,255,.06)"><i style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></i>Our platform</span><h3 style="margin-top:14px">AI threat prediction that sees the attack before it lands.</h3><p>Our threat intelligence platform combines global threat data with machine learning to warn you about attacks targeting your organisation, before they hit.</p></div>
+      <div class="pstat"><div><b>94%</b><span>accuracy predicting attacks</span></div><div><b>3</b><span>government agencies</span></div><div><b>12</b><span>enterprise clients</span></div></div>
+    </div>
+    <div class="sgroups" id="sgroups"></div>
+    <div class="steps"><div><b>Tell us what you need</b><p>Pick services here or describe your situation.</p></div><div><b>Scoping call</b><p>We agree goals, scope and rules of engagement.</p></div><div><b>We get to work</b><p>Certified experts test, monitor or respond.</p></div><div><b>Clear report & support</b><p>Plain-language findings, fixes and a retest.</p></div></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <p class="kick" style="color:var(--red)">Incident response</p>
+    <h2 class="h2">Under attack? <em style="color:var(--red)">We'll respond now.</em></h2>
+    <p class="lede">Ransomware, a breach, suspicious activity? Our incident responders are ready around the clock.</p>
+    <div class="cta"><a class="btn btn-r" href="#" id="callNow">Call the 24/7 hotline</a><button class="btn btn-o" id="talk">Talk to an expert</button></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="#" class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M16 2l12 5v8c0 8-5.4 13.4-12 15-6.6-1.6-12-7-12-15V7z" stroke="#00E5FF" stroke-width="1.8"/><circle cx="16" cy="15" r="5" stroke="#3DFFA2" stroke-width="1.8"/></svg><span>Sentinel <b>Labs</b></span></a>
+      <p style="margin-top:12px;max-width:40ch">Cyber security research, knowledge and services.<br><span id="fcontact"></span></p></div>
+    <nav><a href="#map">Threat map</a><a href="#attacks">Attacks</a><a href="#malware">Malware</a><a href="#incidents">Incidents</a><a href="#learn">Learn</a><a href="#careers">Careers</a><a href="#tools">Tools</a><a href="#services">Services</a><a href="#" id="ftalk">Contact</a></nav>
+  </div>
+  <div class="wrap bot">© <span class="yr"></span> Sentinel Labs <a href="https://webbinaryresources.github.io/website/">Web Binary</a>Educational content is for defence and learning. Only test systems you own or have written permission to test.</div>
+</footer>
+
+<div class="reqbar" id="reqbar"><span id="reqtxt"></span><button class="btn btn-c" id="reqOpen">Request a proposal</button></div>
+<dialog id="dlg"><button class="x" id="dx" aria-label="Close">×</button><h3>Request a proposal</h3><p style="color:var(--ink2);font-size:14.5px;margin-top:4px" id="dsub"></p><ul id="dlist"></ul>
+  <label for="dn">Your name</label><input id="dn" autocomplete="name"><label for="do">Organisation</label><input id="do" autocomplete="organization"><label for="dm">Tell us about your needs (optional)</label><textarea id="dm" rows="3"></textarea>
+  <div class="row"><button class="btn btn-c" id="dEmail">Send by email</button><button class="btn btn-o" id="dWa">Send on WhatsApp</button></div></dialog>
+
+<script>
+/* ================= SETTINGS: your contact details ================= */
+const CONTACT={email:'webbinaryresources@gmail.com',whatsapp:'94721516888',hotline:'+94 72 1516 888'};
+const MAP={step:1.5,lat0:80,lon0:-180,cols:240,rows:"1e.1.7.5.1.6.6.v.k.3.1.2.2.1.1b.3.2.1.1f|19.2.5.1.3.2.3.7.5.y.o.1.2.3.2v|12.3.2.2.2.1.3.4.3.3.5.1.7.w.1.1.1i.3.j.1.1.a.18|18.2.b.1.1.5.1.2.f.p.1e.3.h.i.h.1.r|11.5.1.1.5.1.3.2.1.3.2.8.e.j.1.1.1g.1.a.1.6.3.1.d.1.7.3.4.9.1.o|11.3.1.9.4.1.1.1.3.a.d.1.1.k.1d.3.9.2.1.1.1.3.2.u.2.1.4.6.l|c.9.m.9.4.3.3.5.1.7.a.h.1.1.w.5.i.1.5.3.1.1m.d|0.1.8.12.2.1.4.2.2.3.2.3.4.4.c.h.r.1.1.d.7.1.2.1.3.6.1.3.1.1.1.1j.1.c|0.3.8.1j.6.6.6.e.w.h.2.1.2.g.1.1z|1.5.2.1g.1.1.1.1.7.4.1.2.7.a.9.6.i.7.1.7.4.2l|d.1c.1.4.5.5.a.6.d.5.h.7.2.8.1.2m.1|a.1c.6.1.9.1.1.1.9.6.x.7.2.2y|a.9.1.11.b.4.g.4.v.8.3.2i.3.1.1.6.5|c.6.1.1.6.v.b.6.2.1.1a.a.6.2c.4.2.b|f.2.1.1.a.t.a.a.11.3.6.2.2.3.5.26.c.2.c|e.1.f.1.1.t.8.a.11.2.8.1.1.3.3.26.c.5.b|b.1.j.x.4.c.11.2.8.1.6.25.d.4.c|v.1.1.w.2.d.1.1.v.3.2.2.6.3.1.2c.a.3.d|w.1.2.u.3.f.u.3.1.4.2.2k.9.2.e|y.1.1.19.1.1.y.2.2.2l.1.1.o|10.1.1.11.3.1.2.3.z.2n.q|11.10.1.3.3.5.x.2n.r|12.x.1.5.2.1.13.l.1.3.2.7.2.1l.s|11.12.1.2.15.9.2.9.3.1.2.6.3.1l.t|11.10.15.8.5.2.2.8.8.5.2.1k.4.3.n|11.10.15.8.6.3.2.6.3.2.4.4.4.1f.6.1.q|11.y.17.6.a.1.2.3.2.f.2.19.1.5.7.2.p|12.w.18.6.e.1.3.f.3.16.6.1.8.1.q|12.v.19.5.7.1.2.1.4.1.3.g.2.17.1.2.3.1.6.2.q|13.v.1e.7.h.1k.4.2.5.3.q|14.s.1c.b.h.1k.7.1.1.2.t|16.p.1b.f.5.1.8.1m.6.1.w|16.1.2.l.1b.i.2.5.2.2.1.1m.13|17.1.1.c.1.2.4.2.1b.13.2.1b.13|18.1.1.9.a.1.1a.14.2.1b.13|19.1.1.8.a.2.18.w.1.9.3.1.1.16.5.1.y|19.1.2.7.1j.x.2.9.3.1.3.1.2.10.14|1a.1.2.6.1i.z.2.d.6.x.2.1.13|1e.5.a.3.15.z.2.e.6.u.4.1.13|1e.5.5.2.6.1.14.10.1.d.a.9.4.9.2.1.1a|1e.6.3.3.9.3.z.10.2.c.a.8.5.9.1.2.1a|1g.9.1c.11.2.9.c.7.7.8.9.1.13|1i.7.1c.11.3.6.e.5.9.1.1.7.8.1.13|1m.6.18.13.2.4.g.4.c.8.1b|1q.2.19.13.1.1.k.4.c.7.7.1.1.1.11|1q.2.1a.13.l.3.d.1.2.4.8.1.1.1.10|1r.1.6.6.1.1.w.18.h.2.h.1.8.1.2.1.11|1s.3.2.a.w.17.h.1.1.1.b.2.b.1.4.1.10|1w.d.v.15.k.2.b.1.e.1.1.1.10|1w.g.t.7.3.u.y.1.9.2.4.1.10|1w.i.14.q.w.2.1.2.7.3.15|1w.i.15.o.y.2.1.1.5.5.15|1v.k.13.n.11.2.5.6.6.1.y|1n.1.6.m.12.m.13.2.4.5.9.1.w|1u.o.10.m.13.4.2.5.2.1.7.1.v|1v.r.x.k.15.3.5.1.2.1.1.1.2.1.1.1.1.7.p|1u.t.x.i.17.2.k.6.4.1.i|1u.v.v.i.19.1.h.1.2.6.5.1.g|1v.u.w.h.1b.3.b.1.4.4.1.1.6.1.f|1w.s.x.h.1l.1.e.1.8.1.c|1w.r.y.i.2l|1x.q.y.i.1o.4.3.1.p|1x.p.y.j.5.1.1i.4.3.2.o|1y.o.y.j.4.3.1d.2.1.5.3.3.n|20.m.y.i.4.3.1d.a.2.3.n|21.l.y.h.4.4.1c.h.m|21.k.10.e.7.3.1b.i.m|21.k.10.e.6.3.19.m.l|21.j.12.e.5.3.18.p.j|21.g.15.e.5.3.18.p.j|21.f.16.c.1i.q.i|21.f.16.c.1i.q.i|20.f.18.a.1j.q.i|20.f.19.9.1k.p.i|20.d.1b.8.1l.9.2.e.i|20.d.1b.6.1n.6.7.b.j|20.9.1.2.35.2.b.1.1.9.j|1z.b.3n.7.k|1z.b.3o.6.h.2.1|1z.7.4e.2.2|1z.7.3u.1.k.1.2|1z.7.3v.2.f.2.4|2.1.1w.5.4d.2.5|1z.4.4c.3.6|1y.5.4l|1y.6.4k|1y.5.4l|1z.3.4m|20.2.4m|20.1.1.1.k.1.40|6o|6o|6o"};
+
+/* ATTACK ENCYCLOPEDIA
+   [name, domain, level 1-4 (1 Basic, 2 Intermediate, 3 Advanced, 4 Nation-state grade), what it is, how to defend, reference]
+   Domains: web, network, software, cloud, identity, email, social, mobile, wireless, iot, crypto, hardware, ai, supply, blockchain, physical */
+const DOMAINS={web:['Web & API','🌐'],network:['Network','🛰️'],software:['Software & binary','🧬'],cloud:['Cloud & containers','☁️'],identity:['Identity & access','🔑'],email:['Email','✉️'],social:['Social engineering','🎭'],mobile:['Mobile','📱'],wireless:['Wireless','📶'],iot:['IoT, OT & ICS','🏭'],crypto:['Cryptographic','🔐'],hardware:['Hardware & side-channel','🔌'],ai:['AI & machine learning','🤖'],supply:['Supply chain','📦'],blockchain:['Blockchain & crypto-assets','⛓️'],physical:['Physical','🚪']};
+const ATTACKS=[
+/* ---------- WEB & API ---------- */
+['SQL injection (SQLi)','web',1,'Untrusted input is placed inside a database query, letting an attacker read, change or delete data, and sometimes take over the server.','Use parameterised queries / prepared statements, least-privilege database accounts and input validation.','CWE-89 · OWASP A03'],
+['Blind & time-based SQL injection','web',2,'A form of SQLi where no data is shown, so the attacker infers answers one bit at a time from true/false responses or deliberate delays.','Same as SQLi: parameterised queries. Monitor for unusual query timing and error patterns.','CWE-89'],
+['Cross-site scripting (XSS): reflected','web',1,'Malicious script in a link or form is reflected back by the site and runs in the victim\'s browser, stealing sessions or performing actions.','Context-aware output encoding, a strict Content Security Policy, HttpOnly cookies.','CWE-79 · OWASP A03'],
+['Cross-site scripting (XSS): stored','web',2,'The attacker\'s script is saved by the site (comments, profiles) and runs for every visitor who views it.','Encode on output, sanitise rich text with a vetted library, CSP.','CWE-79'],
+['DOM-based XSS','web',2,'Client-side JavaScript writes attacker-controlled data (such as the URL fragment) into the page unsafely.','Avoid dangerous sinks like innerHTML and eval; use Trusted Types and safe DOM APIs.','CWE-79'],
+['Cross-site request forgery (CSRF)','web',1,'A malicious page makes the victim\'s browser send an authenticated request (transfer money, change email) without their intent.','Anti-CSRF tokens, SameSite cookies, re-authentication for sensitive actions.','CWE-352'],
+['Server-side request forgery (SSRF)','web',3,'The attacker makes the server fetch a URL of their choosing, reaching internal services or cloud metadata endpoints that hold credentials.','Allow-list outbound destinations, block metadata IPs, use IMDSv2, isolate fetchers.','CWE-918 · OWASP A10'],
+['Command / OS injection','web',2,'User input reaches a system shell, letting the attacker run operating-system commands on the server.','Never build shell commands from input; use safe APIs with argument arrays; validate strictly.','CWE-78'],
+['Remote code execution (RCE)','web',3,'Any flaw that lets an attacker run their own code on a target system: the most severe class of vulnerability.','Patch quickly, minimise attack surface, sandbox services, use EDR and network segmentation.','CWE-94'],
+['Path traversal','web',1,'Using sequences like ../ to read or write files outside the intended folder, such as configuration files with passwords.','Canonicalise paths, use allow-lists of file names, run with least privilege.','CWE-22'],
+['Local / remote file inclusion (LFI/RFI)','web',2,'The application includes a file chosen by the attacker, exposing secrets or executing remote code.','Never include files by user input; disable remote includes; allow-list templates.','CWE-98'],
+['XML external entity (XXE)','web',2,'A malicious XML document makes the parser read local files or make network requests.','Disable external entities and DTDs in XML parsers; prefer JSON.','CWE-611'],
+['Insecure deserialisation','web',3,'Crafted serialised objects trigger dangerous code paths when the application rebuilds them, often leading to RCE.','Don\'t deserialise untrusted data; use signed, simple data formats; type allow-lists.','CWE-502 · OWASP A08'],
+['Server-side template injection (SSTI)','web',3,'Input is evaluated inside a server template engine, giving the attacker code execution.','Never render user input as a template; use logic-less templates and sandboxing.','CWE-1336'],
+['Broken access control / IDOR','web',1,'Changing an ID in a request (such as /invoice/1001 to /1002) reveals or changes another user\'s data.','Enforce authorisation checks on the server for every object and action.','CWE-639 · OWASP A01'],
+['Broken object-level authorisation (BOLA)','web',2,'The API version of IDOR: endpoints return objects without checking that the caller owns them. The number-one API risk.','Object-level authorisation in every handler; automated authorisation tests.','OWASP API1'],
+['Mass assignment','web',2,'The API binds every field the client sends, so an attacker can set fields like isAdmin=true.','Explicit allow-lists of writable fields; separate input and data models.','OWASP API3'],
+['GraphQL abuse','web',2,'Introspection, deeply nested queries and batching are used to map the schema, exhaust the server or brute-force data.','Disable introspection in production, depth and cost limits, per-field authorisation.','OWASP API4'],
+['Clickjacking','web',1,'The victim is tricked into clicking hidden buttons on a site framed invisibly under a decoy page.','frame-ancestors in CSP or X-Frame-Options.','CWE-1021'],
+['Open redirect','web',1,'A trusted site forwards users to any URL in a parameter, which makes phishing links look legitimate.','Allow-list redirect destinations; use relative paths only.','CWE-601'],
+['HTTP request smuggling','web',4,'Front-end and back-end servers disagree on where a request ends, so the attacker can hide a second request that poisons other users\' sessions.','Normalise requests, use HTTP/2 end-to-end, reject ambiguous headers.','CWE-444'],
+['Web cache poisoning & deception','web',3,'Unkeyed inputs make a cache store a malicious response for everyone, or store a private page publicly.','Key caches carefully, don\'t cache personalised content, strip unexpected headers.','CWE-349'],
+['Prototype pollution','web',3,'JavaScript objects\' shared prototype is modified through crafted input, changing application logic or enabling XSS/RCE.','Freeze prototypes, use Map, validate keys like __proto__ and constructor.','CWE-1321'],
+['Business logic abuse','web',2,'Using features exactly as built but in an order or amount the designers did not expect, such as negative quantities or skipping payment steps.','Threat-model workflows, server-side state checks, abuse-case testing.','CWE-840'],
+['Race conditions (TOCTOU) in web apps','web',3,'Sending many parallel requests to exploit the gap between a check and an action, such as redeeming one voucher many times.','Atomic database operations, locking, idempotency keys.','CWE-362'],
+['JWT attacks','web',2,'Weak secrets, the "none" algorithm, or key confusion let attackers forge login tokens.','Fixed algorithm allow-lists, strong keys, short expiry, validate every claim.','CWE-347'],
+['OAuth / OpenID Connect misconfiguration','web',3,'Loose redirect URIs, missing state checks or token leakage let attackers steal accounts through "Log in with…" flows.','Exact redirect URI matching, PKCE, state and nonce validation.','RFC 9700'],
+['Credential stuffing','web',1,'Username/password pairs leaked from other breaches are tried automatically on your login page.','MFA, breached-password checks, rate limiting, bot detection.','MITRE T1110.004'],
+['Web scraping & bot abuse','web',1,'Automated bots copy content, hoard stock, or test stolen cards at scale.','Bot management, rate limits, behavioural detection.','OWASP OAT'],
+['Subdomain takeover','web',2,'A DNS record still points to a deleted cloud resource, so an attacker claims it and serves content on your domain.','Remove dangling DNS records; monitor your DNS inventory.','—'],
+/* ---------- NETWORK ---------- */
+['Denial of service (DoS)','network',1,'Overwhelming a system with traffic or expensive requests so real users can\'t use it.','Rate limiting, capacity planning, upstream filtering.','MITRE T1498'],
+['Distributed denial of service (DDoS)','network',2,'Thousands of compromised devices (a botnet) flood a target at once. Volumetric, protocol and application-layer types exist.','DDoS protection services, anycast, scrubbing centres, autoscaling.','MITRE T1498/T1499'],
+['Amplification / reflection DDoS','network',2,'Small spoofed requests to open servers (DNS, NTP, memcached) produce huge replies aimed at the victim.','Close open resolvers, BCP 38 anti-spoofing, upstream scrubbing.','MITRE T1498.002'],
+['SYN flood','network',1,'Half-open TCP connections exhaust a server\'s connection table.','SYN cookies, firewalls, load balancers.','CWE-400'],
+['Man-in-the-middle (MITM)','network',2,'The attacker secretly sits between two parties, reading or changing their traffic.','TLS everywhere, certificate validation, HSTS, mutual authentication.','MITRE T1557'],
+['ARP spoofing / poisoning','network',2,'Fake ARP replies on a local network redirect traffic through the attacker\'s machine.','Dynamic ARP inspection, static entries for critical hosts, encryption.','MITRE T1557.002'],
+['DNS spoofing & cache poisoning','network',3,'Forged DNS answers send users to attacker-controlled servers.','DNSSEC, randomised source ports, trusted resolvers, DoH/DoT.','CAPEC-142'],
+['DNS tunnelling','network',3,'Data is hidden inside DNS queries to sneak it out of a network or control malware.','DNS monitoring and analytics, restrict external resolvers.','MITRE T1071.004'],
+['BGP hijacking','network',4,'Announcing someone else\'s IP address ranges so internet traffic is rerouted through the attacker.','RPKI route origin validation, route filtering, monitoring.','MITRE T1557'],
+['Port scanning & reconnaissance','network',1,'Probing hosts to find open ports and services, the first step of most attacks.','Minimise exposed services, IDS alerts, firewall default-deny.','MITRE T1046'],
+['Packet sniffing','network',1,'Capturing traffic on a network to read unencrypted data such as passwords.','Encrypt everything in transit; switch-based, segmented networks.','MITRE T1040'],
+['IP spoofing','network',2,'Forging the source address of packets to hide identity or launch reflection attacks.','Ingress/egress filtering (BCP 38).','CWE-290'],
+['VLAN hopping','network',3,'Using switch spoofing or double-tagging to reach network segments that should be isolated.','Disable DTP, change native VLAN, prune trunks.','—'],
+['Session hijacking','network',2,'Stealing or predicting a session token to impersonate a logged-in user.','Secure, HttpOnly cookies, TLS, token rotation, binding sessions.','CWE-384'],
+['SSL stripping & TLS downgrade','network',2,'Forcing a connection to fall back to plain HTTP or weak encryption.','HSTS with preload, TLS 1.2+ only, disable legacy ciphers.','CWE-757'],
+['Lateral movement','network',3,'After the first foothold, attackers move from machine to machine using stolen credentials and remote tools.','Segmentation, tiered admin, monitoring of RDP/SMB/WinRM, EDR.','MITRE TA0008'],
+['Command-and-control (C2) beaconing','network',3,'Infected machines regularly "phone home" to the attacker for instructions, often disguised as normal web traffic.','Egress filtering, TLS inspection where lawful, beacon detection.','MITRE TA0011'],
+['Data exfiltration','network',3,'Stealing data out of the network over web, cloud storage, DNS or other channels.','DLP, egress monitoring, encryption at rest, least privilege.','MITRE TA0010'],
+/* ---------- SOFTWARE & BINARY ---------- */
+['Buffer overflow (stack)','software',2,'Writing past the end of a buffer on the stack to overwrite the return address and hijack execution.','Memory-safe languages, stack canaries, DEP/NX, ASLR, bounds checks.','CWE-121'],
+['Heap overflow & heap exploitation','software',3,'Corrupting heap metadata or neighbouring objects to gain control of execution.','Hardened allocators, memory-safe languages, fuzzing.','CWE-122'],
+['Use-after-free','software',3,'Using memory after it has been freed so attacker-controlled data takes its place. Very common in browsers.','Memory-safe languages, MiraclePtr-style protections, fuzzing.','CWE-416'],
+['Integer overflow','software',2,'Arithmetic wraps around, producing tiny buffer sizes or bypassed checks.','Checked arithmetic, safe integer libraries.','CWE-190'],
+['Format string vulnerability','software',2,'User input used as a format string lets attackers read or write memory.','Always use constant format strings.','CWE-134'],
+['Return-oriented programming (ROP)','software',4,'Chaining small existing code snippets ("gadgets") to run arbitrary logic despite non-executable memory.','CFI, shadow stacks (Intel CET), ASLR.','—'],
+['Privilege escalation','software',2,'Gaining higher rights than granted, such as from user to administrator/root, through flaws or misconfiguration.','Patch, least privilege, remove unnecessary SUID binaries and services.','MITRE TA0004'],
+['DLL hijacking & side-loading','software',2,'A program loads a malicious library placed where it searches first.','Safe DLL search order, signed libraries, application allow-listing.','MITRE T1574'],
+['Race condition (TOCTOU)','software',3,'The state changes between a security check and its use.','Atomic operations, file descriptors instead of paths.','CWE-367'],
+['Zero-day exploit','software',4,'An attack on a flaw the vendor doesn\'t know about yet, so no patch exists.','Defence in depth, exploit mitigations, behavioural detection, rapid response.','—'],
+['N-day exploit','software',2,'Exploiting a known, already-patched vulnerability on systems that haven\'t been updated.','Fast patch management, asset inventory, KEV prioritisation.','CISA KEV'],
+['Code injection into processes','software',3,'Malicious code is injected into a legitimate process to hide and inherit its privileges.','EDR, protected processes, attack surface reduction rules.','MITRE T1055'],
+['Living off the land (LOLBins)','software',3,'Attackers use built-in tools like PowerShell, WMI and certutil instead of malware, blending in with admins.','Logging (Script Block, Sysmon), application control, behavioural detection.','MITRE T1218'],
+['Reverse engineering & cracking','software',2,'Analysing compiled software to bypass licensing or find vulnerabilities.','Obfuscation raises cost; never trust the client; server-side checks.','—'],
+['Hard-coded secrets','software',1,'Passwords or API keys embedded in source code or apps are extracted by anyone.','Secret managers, secret scanning in CI, key rotation.','CWE-798'],
+/* ---------- CLOUD ---------- */
+['Misconfigured storage buckets','cloud',1,'Cloud storage left publicly readable exposes databases, backups and personal data.','Block public access by default, CSPM scanning, encryption.','MITRE T1530'],
+['Exposed cloud credentials & access keys','cloud',1,'Keys leaked in code, logs or images give attackers direct cloud access.','Short-lived credentials, secret scanning, key rotation, least privilege.','MITRE T1552.005'],
+['Cloud metadata abuse','cloud',3,'Through SSRF, attackers reach the instance metadata service and steal temporary role credentials.','IMDSv2, hop limits, egress controls.','MITRE T1552.005'],
+['IAM privilege escalation','cloud',3,'Over-broad permissions let an attacker grant themselves more rights (e.g. attach admin policies).','Least privilege, permission boundaries, IAM analysers.','MITRE T1098'],
+['Container escape','cloud',4,'Breaking out of a container to the host, through kernel flaws or privileged/misconfigured containers.','No privileged containers, seccomp/AppArmor, patched kernels, gVisor/Kata.','MITRE T1611'],
+['Kubernetes cluster compromise','cloud',3,'Exposed dashboards, anonymous API access or over-privileged service accounts give control of the cluster.','RBAC, network policies, admission control, private API endpoints.','MITRE ATT&CK Containers'],
+['Cryptojacking in the cloud','cloud',2,'Stolen cloud accounts are used to run cryptocurrency miners, creating huge bills.','Billing alerts, quotas, credential hygiene, anomaly detection.','MITRE T1496'],
+['Serverless function abuse','cloud',2,'Event injection or over-privileged functions let attackers pivot through serverless apps.','Validate event data, least-privilege roles per function.','OWASP Serverless Top 10'],
+['Cross-tenant attacks','cloud',4,'Flaws in a shared cloud service let one customer reach another customer\'s data.','Provider responsibility; customers use encryption with own keys and monitoring.','—'],
+['Shadow IT & unmanaged SaaS','cloud',1,'Teams use unapproved cloud apps, storing sensitive data outside security controls.','SaaS discovery (CASB), clear approved-tool lists, SSO.','—'],
+/* ---------- IDENTITY ---------- */
+['Brute-force attack','identity',1,'Trying many passwords against an account until one works.','Account lockouts, rate limits, MFA, strong password policy.','MITRE T1110.001'],
+['Password spraying','identity',1,'Trying a few common passwords across many accounts to avoid lockouts.','MFA, banned-password lists, smart lockout, monitoring.','MITRE T1110.003'],
+['Dictionary & rainbow-table cracking','identity',2,'Stolen password hashes are cracked offline using word lists or precomputed tables.','Slow, salted hashes (Argon2id, bcrypt, scrypt).','CWE-916'],
+['Pass-the-hash','identity',3,'Using a stolen NTLM hash to log in without knowing the password.','Credential Guard, LAPS, tiered admin, disable NTLM where possible.','MITRE T1550.002'],
+['Pass-the-ticket & Golden/Silver tickets','identity',4,'Forging or reusing Kerberos tickets to impersonate any user in Active Directory.','Protect domain controllers, reset KRBTGT twice after compromise, monitor ticket anomalies.','MITRE T1558'],
+['Kerberoasting','identity',3,'Requesting service tickets for accounts with SPNs and cracking them offline.','Long random service-account passwords, gMSAs, AES encryption.','MITRE T1558.003'],
+['MFA fatigue (push bombing)','identity',2,'Flooding a victim with login approval prompts until they tap "Approve".','Number matching, phishing-resistant MFA (FIDO2), alerts on repeated prompts.','MITRE T1621'],
+['SIM swapping','identity',2,'Convincing a mobile carrier to move a victim\'s number to the attacker\'s SIM to receive SMS codes.','Avoid SMS-based MFA, carrier PINs, app or hardware keys.','MITRE T1451'],
+['Adversary-in-the-middle phishing (AiTM)','identity',3,'A reverse-proxy phishing site relays the real login and steals the session cookie, bypassing normal MFA.','FIDO2/passkeys, conditional access, token binding.','MITRE T1557'],
+['Session token theft','identity',3,'Malware or AiTM steals browser cookies to reuse logged-in sessions.','Short sessions, device-bound tokens, infostealer detection.','MITRE T1539'],
+['Privilege abuse by insiders','identity',2,'Trusted users misuse their legitimate access to steal or sabotage.','Least privilege, separation of duties, user behaviour analytics.','MITRE T1078'],
+['Account takeover (ATO)','identity',1,'Any method of taking control of someone\'s account, from phishing to credential stuffing.','MFA, breach monitoring, anomaly detection.','—'],
+/* ---------- EMAIL ---------- */
+['Phishing','email',1,'Fraudulent emails that trick people into clicking links, opening attachments or giving up passwords.','Awareness training, email filtering, DMARC, phishing-resistant MFA.','MITRE T1566'],
+['Spear phishing','email',2,'Highly targeted phishing written for a specific person using researched details.','Training, sandboxing attachments, verify unusual requests out-of-band.','MITRE T1566.001'],
+['Whaling','email',2,'Spear phishing aimed at senior executives.','Executive protection programmes, strict approval workflows.','—'],
+['Business email compromise (BEC)','email',2,'Impersonating a CEO, supplier or lawyer to trick staff into wiring money or changing bank details.','Call-back verification, payment controls, DMARC, mailbox-rule monitoring.','FBI IC3'],
+['Email spoofing','email',1,'Forging the sender address to look like a trusted domain.','SPF, DKIM and DMARC with a reject policy.','RFC 7489'],
+['Malicious attachments & macros','email',1,'Documents with macros, scripts or exploits that install malware when opened.','Block macros from the internet, sandboxing, attachment filtering.','MITRE T1566.001'],
+['HTML smuggling','email',3,'Malware is assembled inside the browser from an HTML attachment, slipping past email gateways.','Block HTML attachments, browser isolation, EDR.','MITRE T1027.006'],
+['QR-code phishing (quishing)','email',2,'QR codes in emails or posters lead to phishing sites, bypassing link scanners.','Training, mobile threat defence, QR scanning in mail filters.','—'],
+/* ---------- SOCIAL ENGINEERING ---------- */
+['Pretexting','social',1,'Inventing a believable story (IT support, auditor, bank) to get information or access.','Verification procedures, "challenge and verify" culture.','—'],
+['Vishing (voice phishing)','social',1,'Phone calls impersonating banks, IT help desks or officials.','Call-back on known numbers, help-desk identity verification.','MITRE T1566.004'],
+['Smishing (SMS phishing)','social',1,'Text messages with fake delivery, bank or prize links.','Awareness, carrier filtering, never click unexpected links.','—'],
+['Baiting','social',1,'Leaving infected USB drives or offering free downloads to lure victims.','Disable autorun, block unknown USB, training.','MITRE T1091'],
+['Tailgating & piggybacking','social',1,'Following an authorised person through a secure door.','Mantraps, badge policies, staff empowered to challenge.','—'],
+['Quid pro quo','social',1,'Offering a service or gift in exchange for information or access.','Training, clear policies.','—'],
+['Watering-hole attack','social',3,'Compromising a website the target group visits so it infects their devices.','Patching browsers, isolation, threat intelligence.','MITRE T1189'],
+['Deepfake fraud','social',3,'AI-generated voice or video of an executive instructs staff to transfer money or share data.','Out-of-band verification, code words, multi-person approval for payments.','—'],
+['Help-desk social engineering','social',2,'Calling the IT help desk as an employee to reset their password or MFA.','Strong caller verification, manager approval, video verification.','MITRE T1656'],
+['Romance & investment scams ("pig butchering")','social',1,'Long-term fake relationships that end in fraudulent cryptocurrency investments.','Public awareness, bank fraud controls, reporting.','—'],
+/* ---------- MOBILE ---------- */
+['Malicious apps','mobile',1,'Apps that look useful but steal data, show fraud ads or subscribe users to premium services.','Official app stores only, permission reviews, mobile threat defence.','MITRE ATT&CK Mobile'],
+['Mobile banking overlays','mobile',2,'Malware draws fake login screens over real banking apps to steal credentials.','Accessibility-service warnings, app integrity checks, Play Protect.','MITRE T1417'],
+['Insecure data storage on devices','mobile',1,'Apps store tokens or personal data unencrypted on the phone.','Use Keychain/Keystore, encrypt, minimise stored data.','OWASP MASVS'],
+['Zero-click mobile exploits','mobile',4,'Infection with no user action, often through messaging apps, used by commercial spyware.','Prompt updates, Lockdown Mode (iOS), reboot regularly.','—'],
+['Jailbreak / root abuse','mobile',2,'Removing OS restrictions lets malware bypass sandboxing.','Device attestation, MDM compliance rules.','—'],
+['Stalkerware','mobile',2,'Hidden monitoring apps installed by someone with physical access, often in abusive relationships.','Device locks, checking device admin apps, specialist support.','—'],
+/* ---------- WIRELESS ---------- */
+['Evil twin access point','wireless',2,'A fake Wi-Fi hotspot with a trusted name captures logins and traffic.','WPA3-Enterprise with certificate validation, VPN on public Wi-Fi.','MITRE T1557'],
+['WPA/WPA2 handshake cracking','wireless',2,'Capturing the Wi-Fi handshake and cracking weak passphrases offline.','Long passphrases, WPA3, enterprise authentication.','—'],
+['KRACK (key reinstallation)','wireless',3,'A 2017 flaw in WPA2\'s handshake that allowed decryption of traffic on unpatched devices.','Patch clients and access points.','CVE-2017-13077'],
+['Deauthentication attack','wireless',1,'Forged frames knock users off Wi-Fi, often to force reconnection to an evil twin.','802.11w protected management frames, WPA3.','—'],
+['Bluetooth attacks (BlueBorne, KNOB, BIAS)','wireless',3,'Flaws in Bluetooth stacks allow eavesdropping, impersonation or code execution nearby.','Updates, turn Bluetooth off when unused, pairing hygiene.','—'],
+['RFID / NFC cloning','wireless',2,'Copying access cards or contactless credentials with cheap readers.','Modern encrypted cards (e.g. DESFire EV2+), shielding, mutual auth.','—'],
+['Rogue base station (IMSI catcher)','wireless',4,'A fake mobile tower forces phones to connect, tracking or intercepting them.','5G SUPI concealment, avoid 2G fallback, network detection.','—'],
+['GPS spoofing & jamming','wireless',4,'Fake or blocked satellite signals mislead navigation for ships, aircraft and drones.','Multi-constellation receivers, anti-spoofing, inertial backup.','—'],
+/* ---------- IOT / OT / ICS ---------- */
+['Default credential abuse on IoT','iot',1,'Cameras and routers with factory passwords are taken over automatically, as Mirai showed.','Change defaults, disable remote admin, firmware updates.','CWE-1392'],
+['Firmware tampering','iot',3,'Malicious firmware is flashed onto devices for persistent control.','Signed firmware, secure boot, update integrity.','MITRE T1542'],
+['PLC manipulation','iot',4,'Changing the logic of industrial controllers to damage equipment or processes, while showing normal readings.','OT segmentation, PLC key switches, integrity monitoring, IEC 62443.','MITRE ATT&CK ICS'],
+['Modbus/DNP3 protocol abuse','iot',3,'Old industrial protocols have no authentication, so anyone on the network can send commands.','Segmentation, OT-aware IDS, secure protocol variants.','—'],
+['Safety system attacks','iot',4,'Targeting safety instrumented systems that prevent explosions or releases, as in TRITON/TRISIS.','Isolated safety networks, physical key controls, monitoring.','—'],
+['Smart-home & medical device attacks','iot',2,'Weak consumer and medical devices are hijacked or used as a way into networks.','Separate IoT networks, vendor patching, procurement standards.','—'],
+/* ---------- CRYPTOGRAPHIC ---------- */
+['Weak or broken algorithms','crypto',1,'Using MD5, SHA-1, DES, RC4 or short keys that can be broken.','Modern algorithms: AES-GCM, ChaCha20-Poly1305, SHA-256+, Ed25519.','CWE-327'],
+['Padding oracle attack','crypto',3,'Error messages about padding let attackers decrypt CBC-mode data byte by byte.','Authenticated encryption (AEAD), constant-time uniform errors.','CWE-209'],
+['Birthday & collision attacks','crypto',3,'Finding two inputs with the same hash, as done for MD5 and SHA-1 (SHAttered, 2017).','Collision-resistant hashes (SHA-256, SHA-3, BLAKE2/3).','—'],
+['Nonce / IV reuse','crypto',3,'Reusing a nonce with stream ciphers or GCM leaks plaintext or the authentication key.','Unique nonces, misuse-resistant modes (AES-GCM-SIV).','CWE-323'],
+['Downgrade attacks (POODLE, FREAK, Logjam)','crypto',3,'Forcing old, weak protocol versions or export-grade keys.','Disable SSLv3/TLS 1.0/1.1 and export ciphers.','—'],
+['Timing attacks on crypto','crypto',3,'Measuring how long operations take to recover secret keys.','Constant-time implementations.','CWE-208'],
+['Harvest now, decrypt later','crypto',4,'Recording encrypted traffic today to decrypt it with a future quantum computer.','Migrate to post-quantum cryptography (ML-KEM, ML-DSA) and hybrid key exchange.','NIST FIPS 203/204/205'],
+['Lattice & post-quantum cryptanalysis','crypto',4,'Research attacks on new post-quantum schemes (lattice reduction, side channels, parameter choices). Some NIST candidates such as SIKE and Rainbow were broken in 2022.','Use standardised parameters, hybrid deployments, crypto-agility.','—'],
+['Random number generator weaknesses','crypto',3,'Predictable randomness makes keys guessable (e.g. Debian OpenSSL bug 2008, Dual_EC_DRBG concerns).','Use the OS CSPRNG; never roll your own.','CWE-338'],
+/* ---------- HARDWARE & SIDE-CHANNEL ---------- */
+['Spectre & Meltdown','hardware',4,'2018 CPU flaws where speculative execution leaks memory across security boundaries.','Microcode and OS patches, compiler mitigations, newer CPUs.','CVE-2017-5753/5754'],
+['Rowhammer','hardware',4,'Rapidly accessing memory rows flips bits in neighbouring rows, breaking isolation.','ECC memory, TRR, newer DRAM protections.','—'],
+['Power & electromagnetic analysis','hardware',4,'Measuring a chip\'s power use or emissions to extract cryptographic keys.','Masking, hiding, certified secure elements.','—'],
+['Fault injection (glitching)','hardware',4,'Voltage, clock or laser glitches make a chip skip security checks.','Glitch detectors, redundant checks, secure elements.','—'],
+['Cold boot attack','hardware',3,'Reading encryption keys from RAM shortly after power-off.','Memory encryption, TPM with PIN, shut down rather than sleep.','—'],
+['Evil maid attack','hardware',3,'Tampering with an unattended laptop to capture passwords or install implants.','Secure boot, TPM+PIN, tamper-evident seals.','—'],
+['Malicious USB (Rubber Ducky, BadUSB)','hardware',2,'A USB device pretends to be a keyboard and types commands instantly.','USB device control, lock screens, port blockers.','MITRE T1200'],
+['Hardware trojans','hardware',4,'Hidden malicious circuitry inserted during chip design or manufacturing.','Trusted foundries, supply-chain assurance, testing.','—'],
+/* ---------- AI & ML ---------- */
+['Prompt injection','ai',2,'Instructions hidden in user input or in web pages and documents make an AI system ignore its rules or leak data.','Treat model output as untrusted, privilege separation, input/output filtering, human approval for actions.','OWASP LLM01'],
+['Jailbreaking LLMs','ai',2,'Crafted prompts that get a model to produce content it was trained to refuse.','Layered safety systems, monitoring, red teaming.','—'],
+['Data poisoning','ai',3,'Corrupting training data so a model learns hidden behaviours or backdoors.','Data provenance, validation, robust training.','OWASP LLM04'],
+['Adversarial examples','ai',3,'Tiny, carefully chosen changes to input (an image, audio) make a model misclassify it.','Adversarial training, input preprocessing, ensemble defences.','MITRE ATLAS'],
+['Model extraction & inversion','ai',3,'Querying a model to copy it, or to reconstruct private training data.','Rate limits, output rounding, differential privacy.','MITRE ATLAS'],
+['Membership inference','ai',3,'Determining whether a specific person\'s data was used in training.','Differential privacy, regularisation.','—'],
+['Insecure AI agent tool use','ai',3,'AI agents with access to email, code or payments are manipulated into harmful actions.','Least-privilege tools, confirmations, sandboxing, audit logs.','OWASP LLM06'],
+/* ---------- SUPPLY CHAIN ---------- */
+['Software supply-chain compromise','supply',4,'Attackers breach a vendor and plant malicious code in a trusted update, reaching all its customers (e.g. SolarWinds 2020).','SBOMs, build integrity (SLSA), vendor risk management, monitoring updates.','MITRE T1195.002'],
+['Dependency confusion','supply',3,'A public package with the same name as a private one gets installed by build systems.','Scoped/private registries, pinning, namespace reservation.','MITRE T1195.001'],
+['Typosquatting packages','supply',2,'Malicious packages named like popular ones (reqeusts vs requests).','Lockfiles, package allow-lists, registry scanning.','—'],
+['Malicious maintainer / backdoored open source','supply',4,'A trusted contributor inserts a backdoor over time, as in the XZ Utils case (2024).','Reproducible builds, code review, funding and supporting maintainers.','CVE-2024-3094'],
+['Managed service provider (MSP) compromise','supply',3,'Breaching an IT provider gives access to all its clients, as in the Kaseya VSA attack (2021).','Vendor access controls, MFA, monitoring third-party sessions.','MITRE T1199'],
+['CI/CD pipeline compromise','supply',3,'Stealing pipeline secrets or poisoning build steps to ship malicious artefacts.','Least-privilege runners, signed artefacts, protected branches.','OWASP CI/CD Top 10'],
+/* ---------- BLOCKCHAIN ---------- */
+['Smart-contract re-entrancy','blockchain',3,'A contract is called back before it updates its balance, draining funds (the 2016 DAO hack).','Checks-effects-interactions, re-entrancy guards, audits.','SWC-107'],
+['Flash-loan & oracle manipulation','blockchain',3,'Borrowing huge sums for one transaction to distort prices that a protocol trusts.','Time-weighted oracles, multiple price sources.','—'],
+['Bridge exploits','blockchain',4,'Cross-chain bridges hold large pools of funds; key or logic flaws lead to huge thefts (e.g. Ronin 2022).','Multi-party key security, audits, rate limits.','—'],
+['Private-key theft & wallet drainers','blockchain',2,'Phishing sites and malware steal seed phrases or trick users into signing approvals.','Hardware wallets, transaction simulation, revoke approvals.','—'],
+['51% attack','blockchain',4,'Controlling most of a network\'s mining or staking power to rewrite recent transactions.','Larger, decentralised networks; more confirmations.','—'],
+['Rug pulls','blockchain',1,'Project creators abandon a project and run away with investors\' funds.','Due diligence, audited and locked liquidity.','—'],
+/* ---------- PHYSICAL ---------- */
+['Shoulder surfing','physical',1,'Watching someone type their PIN or password.','Privacy screens, awareness.','—'],
+['Dumpster diving','physical',1,'Searching discarded paper and devices for sensitive information.','Shredding, secure disposal, media sanitisation (NIST 800-88).','—'],
+['Device theft','physical',1,'Stolen laptops and phones expose data if not protected.','Full-disk encryption, remote wipe, strong lock screens.','—'],
+['Lock picking & bypass','physical',2,'Bypassing physical locks to reach server rooms or offices.','High-security locks, alarms, CCTV, access logs.','—'],
+['Rogue devices on the network','physical',2,'Hidden devices (e.g. drop boxes, Raspberry Pi) plugged into a network port give remote access.','802.1X network access control, port security, physical inspections.','MITRE T1200'],
+];
+
+/* MALWARE CATEGORIES: key: [name, icon, what it is, how it spreads / works, how to defend] */
+const MCATS={
+ virus:['Virus','🦠','Malicious code that attaches itself to legitimate files or boot sectors and runs when they run.','Spreads when infected files are shared and opened. Needs a user action.','Antivirus/EDR, application allow-listing, don\'t run unknown files.'],
+ worm:['Worm','🪱','Self-replicating malware that spreads across networks on its own, without user action.','Exploits network vulnerabilities or weak credentials to jump from machine to machine.','Fast patching, segmentation, firewalls, disabling unused services (e.g. SMBv1).'],
+ trojan:['Trojan','🐴','Malware disguised as something useful (a cracked game, invoice, update) so the victim installs it.','Social engineering: downloads, email attachments, fake installers.','Official sources only, EDR, user awareness.'],
+ ransomware:['Ransomware','🔒','Encrypts files and demands payment for the key. Modern groups also steal data and threaten to leak it ("double extortion").','Phishing, exposed RDP/VPN, unpatched edge devices, then manual hands-on-keyboard spread.','Offline/immutable backups, MFA on remote access, patching, EDR, incident response plan.'],
+ wiper:['Wiper','🧨','Destroys data or makes systems unbootable. Sometimes disguised as ransomware but with no way to recover.','Often deployed by state actors after gaining access; spreads like ransomware.','Offline backups, segmentation, rapid detection, resilience planning.'],
+ spyware:['Spyware','👁️','Secretly monitors a victim: messages, location, microphone, camera, keystrokes.','Malicious apps, exploits (including zero-click), physical access.','Updates, Lockdown Mode, mobile threat defence, minimal app permissions.'],
+ stealer:['Infostealer','🧾','Harvests saved passwords, browser cookies, crypto wallets and files, then sends them to criminals who sell them.','Fake software cracks, malvertising, phishing, fake CAPTCHA pages.','Don\'t save passwords in browsers on shared PCs, EDR, short-lived sessions, passkeys.'],
+ banking:['Banking trojan','🏦','Steals online-banking credentials, often by injecting fake fields into bank websites or overlaying apps.','Email campaigns, malicious apps, loaders.','Bank-side fraud detection, hardware/app MFA, EDR.'],
+ rat:['Remote access trojan (RAT) / backdoor','🕹️','Gives attackers hidden remote control of a computer: files, screen, keyboard, camera.','Trojans, phishing, exploits; often installed after initial access.','EDR, egress monitoring, application control.'],
+ botnet:['Botnet','🕸️','A network of infected machines controlled together for DDoS, spam, fraud or proxying.','Worm-like spread to IoT devices or PCs via weak passwords and exploits.','Change default passwords, patch IoT, block C2, ISP takedowns.'],
+ rootkit:['Rootkit','🕳️','Hides deep in the operating system to conceal itself and other malware, often with kernel privileges.','Installed after privilege escalation or via malicious drivers.','Secure boot, driver signing, memory forensics, rebuilding infected systems.'],
+ bootkit:['Bootkit & firmware implant','🧱','Infects the boot process or UEFI firmware so it survives reinstalling the OS and even disk replacement.','Exploits firmware flaws or insecure boot components.','Secure Boot, firmware updates, firmware integrity checks.'],
+ loader:['Loader / dropper','📥','A small first-stage program whose job is to download and install other malware, often sold "as a service".','Phishing attachments, malvertising, fake updates.','Email filtering, EDR, block macros and script hosts.'],
+ fileless:['Fileless malware','💨','Runs in memory using built-in tools (PowerShell, WMI) and leaves few files on disk.','Malicious scripts, exploits, living-off-the-land techniques.','Script logging, AMSI, EDR behavioural detection, constrained language mode.'],
+ cryptojacker:['Cryptojacker','⛏️','Secretly uses a victim\'s CPU/GPU or cloud account to mine cryptocurrency.','Exploited servers, stolen cloud keys, malicious browser scripts.','Monitoring CPU and billing, patching, credential hygiene.'],
+ adware:['Adware & PUPs','📢','Floods users with ads, changes browser settings or bundles unwanted software. Often a gateway to worse.','Bundled installers, browser extensions.','Careful installs, extension reviews, browser policies.'],
+ keylogger:['Keylogger','⌨️','Records keystrokes to capture passwords and messages. Can be software or hardware.','Trojans, RATs, physical USB loggers.','EDR, password managers (autofill), hardware inspections.'],
+ mobile:['Mobile malware','📲','Malware built for phones: banking overlays, SMS fraud, spyware, adware.','Malicious apps, sideloading, smishing links.','Official stores, Play Protect, permissions review, MDM.'],
+ scareware:['Scareware & fake AV','😱','Fake alerts claim the device is infected to sell useless software or support scams.','Malicious ads and pop-ups.','Awareness, ad blocking, browser protections.'],
+ logicbomb:['Logic bomb','⏲️','Code planted in software that triggers damage at a set time or condition, often by an insider.','Inserted by insiders or through supply-chain compromise.','Code review, separation of duties, change monitoring.'],
+ polymorphic:['Polymorphic & metamorphic malware','🧪','Changes its code with every infection to evade signature-based detection.','Any spread method; the "mutation engine" is the defining trait.','Behavioural and ML-based detection rather than signatures alone.']};
+
+/* NOTABLE MALWARE FAMILIES: [name, category, first seen, description] */
+const MALWARE=[
+['Creeper','worm',1971,'An experimental self-replicating program on ARPANET that displayed "I\'m the creeper, catch me if you can!". Often called the first computer worm. "Reaper" was written to remove it.'],
+['Elk Cloner','virus',1982,'One of the first viruses in the wild, spreading on Apple II floppy disks and showing a short poem.'],
+['Brain','virus',1986,'Considered the first PC virus, a boot-sector virus written in Pakistan.'],
+['Morris worm','worm',1988,'Spread across the early internet and slowed thousands of machines. Its author became the first person convicted under the US Computer Fraud and Abuse Act.'],
+['CIH (Chernobyl)','virus',1998,'Overwrote data and could corrupt the BIOS of some computers, making them unbootable.'],
+['Melissa','virus',1999,'A Word macro virus that mass-mailed itself through Outlook, overloading email servers.'],
+['ILOVEYOU','worm',2000,'A VBScript email worm ("LOVE-LETTER-FOR-YOU") that overwrote files and spread to millions of computers worldwide.'],
+['Code Red','worm',2001,'Exploited a flaw in Microsoft IIS web servers and defaced websites with "Hacked By Chinese!".'],
+['Nimda','worm',2001,'Spread via email, web servers, network shares and browsing at the same time, becoming widespread within hours.'],
+['SQL Slammer','worm',2003,'A tiny worm that infected most vulnerable SQL Server hosts within about 10 minutes, causing internet slowdowns.'],
+['Blaster','worm',2003,'Exploited a Windows RPC flaw, causing reboots and a DDoS attempt against windowsupdate.com.'],
+['Sasser','worm',2004,'Exploited a Windows LSASS flaw, crashing computers worldwide.'],
+['MyDoom','worm',2004,'One of the fastest-spreading email worms ever; also used for DDoS attacks.'],
+['Zeus (Zbot)','banking',2007,'A highly influential banking trojan. Its source code leaked in 2011, spawning many variants.'],
+['Conficker','worm',2008,'Infected millions of Windows computers via MS08-067 and weak passwords, building a huge botnet.'],
+['Stuxnet','worm',2010,'A sophisticated cyber-weapon that sabotaged uranium-enrichment centrifuges in Iran by manipulating Siemens PLCs, using multiple zero-days.'],
+['Duqu','rat',2011,'Espionage malware related to Stuxnet\'s code base, used to gather information on industrial targets.'],
+['Flame','spyware',2012,'Large, modular espionage toolkit targeting the Middle East; it abused a forged Microsoft certificate.'],
+['Shamoon','wiper',2012,'Wiped tens of thousands of workstations at Saudi Aramco, replacing data with an image of a burning flag.'],
+['CryptoLocker','ransomware',2013,'Pioneered modern ransomware with strong encryption and Bitcoin payments; disrupted by Operation Tovar in 2014.'],
+['Dridex','banking',2014,'A banking trojan spread by macro-laden documents, run by the Evil Corp group.'],
+['Emotet','loader',2014,'Started as a banking trojan and became the world\'s leading malware distribution botnet. Disrupted by a coordinated law-enforcement operation in January 2021, later resurfacing.'],
+['BlackEnergy','rat',2007,'A toolkit later used in the December 2015 attack that cut power to customers in Ukraine.'],
+['Regin','spyware',2008,'A highly advanced, modular espionage platform publicly exposed in 2014.'],
+['Equation Group tools','bootkit',2001,'A set of very advanced tools, including hard-drive firmware implants, described by researchers in 2015.'],
+['Mirai','botnet',2016,'Infected IoT devices using default passwords and launched record DDoS attacks, including against Dyn DNS in October 2016.'],
+['Locky','ransomware',2016,'Ransomware spread through massive spam campaigns with malicious Word documents.'],
+['Petya','ransomware',2016,'Ransomware that encrypted the master file table, making the whole disk unusable.'],
+['Industroyer (CrashOverride)','rat',2016,'Malware designed to attack electric-grid equipment, used against Kyiv\'s power grid in December 2016.'],
+['WannaCry','ransomware',2017,'A ransomware worm that used the leaked EternalBlue exploit, hitting over 200,000 computers in about 150 countries, including the UK\'s NHS.'],
+['NotPetya','wiper',2017,'Disguised as ransomware but designed to destroy; spread via a hijacked Ukrainian accounting software update and caused an estimated $10 billion in damage worldwide.'],
+['TRITON / TRISIS','rat',2017,'Targeted safety instrumented systems at a petrochemical plant in Saudi Arabia, the first known malware aimed at industrial safety systems.'],
+['TrickBot','banking',2016,'Modular banking trojan and loader often linked to Ryuk and Conti ransomware.'],
+['Ryuk','ransomware',2018,'"Big game hunting" ransomware that targeted hospitals, governments and large companies.'],
+['LoJax','bootkit',2018,'The first UEFI rootkit found in the wild, attributed to the Sednit/APT28 group.'],
+['GandCrab','ransomware',2018,'Ransomware-as-a-service that was very prolific before its operators announced retirement in 2019.'],
+['Coinhive scripts','cryptojacker',2017,'In-browser Monero mining script widely abused by hacked websites until the service shut down in 2019.'],
+['Agent Tesla','stealer',2014,'A widely sold .NET keylogger and information stealer.'],
+['Pegasus','spyware',2016,'Commercial spyware made by NSO Group, able to infect phones through zero-click exploits; documented by Citizen Lab and Amnesty.'],
+['Joker (Bread)','mobile',2017,'Android malware family that subscribed victims to premium services; repeatedly found in Google Play apps.'],
+['Maze','ransomware',2019,'Popularised "double extortion": stealing data and threatening to publish it as well as encrypting.'],
+['REvil (Sodinokibi)','ransomware',2019,'Ransomware-as-a-service behind the Kaseya VSA and JBS attacks in 2021.'],
+['Sunburst','rat',2020,'The backdoor hidden in trojanised SolarWinds Orion updates.'],
+['DarkSide','ransomware',2020,'Ransomware-as-a-service used in the Colonial Pipeline attack in May 2021.'],
+['Conti','ransomware',2020,'A major ransomware group whose internal chats were leaked in 2022.'],
+['Cobalt Strike (abused)','rat',2012,'A legitimate red-team tool whose cracked copies became one of the most common post-exploitation frameworks for criminals.'],
+['QakBot (Qbot)','loader',2007,'Long-running banking trojan turned loader for ransomware; disrupted by Operation Duck Hunt in August 2023.'],
+['HermeticWiper','wiper',2022,'Wiper deployed against Ukrainian organisations just before the February 2022 invasion.'],
+['AcidRain','wiper',2022,'Wiper that disabled thousands of Viasat KA-SAT satellite modems in Europe in February 2022.'],
+['Industroyer2','rat',2022,'A new version of Industroyer used in an attempted attack on Ukraine\'s grid in April 2022.'],
+['LockBit','ransomware',2019,'The most prolific ransomware-as-a-service for several years; disrupted by the international Operation Cronos in February 2024.'],
+['BlackCat (ALPHV)','ransomware',2021,'Written in Rust; behind the 2024 Change Healthcare attack, after which the group carried out an "exit scam".'],
+['Cl0p','ransomware',2019,'Known for mass data-theft campaigns using zero-days in file-transfer software (Accellion, GoAnywhere, MOVEit).'],
+['RedLine Stealer','stealer',2020,'Very common infostealer sold as malware-as-a-service; disrupted by Operation Magnus in October 2024.'],
+['Raccoon Stealer','stealer',2019,'Infostealer-as-a-service; its alleged operator was charged in the US in 2022.'],
+['Lumma Stealer','stealer',2022,'Widely used infostealer; Microsoft and law enforcement seized much of its infrastructure in May 2025.'],
+['BlackLotus','bootkit',2022,'A UEFI bootkit able to bypass Secure Boot on fully updated Windows 11 systems at the time.'],
+['Volt Typhoon tooling','fileless',2021,'A Chinese state-linked campaign that relies on living-off-the-land techniques to hide inside US critical infrastructure.'],
+['XZ Utils backdoor','loader',2024,'A backdoor planted in the xz compression library by a long-term contributor, discovered by chance before wide release.'],
+['Play','ransomware',2022,'Ransomware group targeting organisations across the Americas and Europe.'],
+['Akira','ransomware',2023,'Ransomware group often gaining access through VPNs without MFA.'],
+['Scattered Spider operations','ransomware',2022,'An English-speaking group skilled at help-desk social engineering; linked to the 2023 MGM Resorts attack and the 2025 Marks & Spencer attack.'],
+['Gafgyt (Bashlite)','botnet',2014,'IoT botnet family that, with Mirai, shaped the IoT DDoS landscape.'],
+['XMRig (abused)','cryptojacker',2017,'An open-source Monero miner frequently deployed by attackers on compromised servers and cloud accounts.'],
+['Necurs','botnet',2012,'One of the largest spam botnets, distributing Dridex and Locky; disrupted in 2020.'],
+['Storm Worm','botnet',2007,'Built a large peer-to-peer botnet through email with sensational subject lines.'],
+['Fireball','adware',2017,'Browser-hijacking adware estimated to have infected hundreds of millions of computers.'],
+['Win32/Virut','polymorphic',2006,'A polymorphic file-infecting virus that also connected infected PCs to a botnet.'],
+['Olympic Destroyer','wiper',2018,'Disrupted the opening of the PyeongChang Winter Olympics and contained "false flags" to confuse attribution.'],
+['FinFisher (FinSpy)','spyware',2011,'Commercial surveillance software sold to governments, found used against activists.'],
+['Gh0st RAT','rat',2008,'A remote access trojan widely used in espionage campaigns, including GhostNet.'],
+['Anubis','mobile',2017,'Android banking trojan using overlays and keylogging.'],
+['Hydra (Android)','mobile',2019,'Android banking malware sold as a service and spread through droppers in app stores.'],
+['Kovter','fileless',2013,'Click-fraud malware that stored itself in the Windows Registry instead of files.'],
+['AIDS Trojan (PC Cyborg)','trojan',1989,'Mailed on floppy disks labelled as AIDS research; it hid files and demanded payment to a PO box. Considered the first ransomware.'],
+['Zlob','trojan',2005,'Posed as a video codec needed to play online videos, then installed fake security software and changed DNS settings.'],
+['SocGholish','trojan',2017,'A JavaScript "fake browser update" framework planted on hacked websites; often a first step towards ransomware.'],
+['Back Orifice','rat',1998,'A remote administration tool released by the Cult of the Dead Cow that showed how easily Windows 98 could be controlled remotely.'],
+['Sony BMG XCP rootkit','rootkit',2005,'Copy-protection software on music CDs that hid itself like a rootkit, creating a security hole on millions of PCs and a major scandal.'],
+['TDSS / TDL-4 (Alureon)','rootkit',2008,'A sophisticated rootkit that infected the master boot record and built a resilient botnet.'],
+['ZeroAccess','rootkit',2011,'Rootkit-based botnet used for click fraud and Bitcoin mining; disrupted by Microsoft and law enforcement in 2013.'],
+['HawkEye','keylogger',2013,'A commercially sold keylogger and credential stealer spread through phishing emails.'],
+['Snake Keylogger','keylogger',2020,'A .NET keylogger sold on underground forums that captures keystrokes, clipboard data and screenshots.'],
+['WinFixer','scareware',2004,'Fake system-repair software promoted through alarming pop-ups claiming the computer was infected.'],
+['Antivirus XP 2008','scareware',2008,'One of the best-known fake antivirus programs, showing fake infections to pressure users into paying.'],
+['UBS PaineWebber logic bomb','logicbomb',2002,'A former systems administrator planted code that deleted files on about 2,000 servers; he was convicted in 2006.'],
+['Fannie Mae logic bomb','logicbomb',2008,'A dismissed contractor hid a script set to wipe thousands of servers; it was found before it triggered and he was convicted.'],
+['Siemens spreadsheet logic bombs','logicbomb',2014,'A contractor planted logic bombs in spreadsheets so he would be called back to fix them; he pleaded guilty in 2019.'],
+['Superfish','adware',2014,'Adware preinstalled on some Lenovo laptops that injected ads and broke HTTPS security with a shared root certificate.'],
+['Sality','polymorphic',2003,'Long-lived polymorphic file infector with peer-to-peer botnet features.']
+];
+
+/* NOTABLE INCIDENTS: [year, title, category key, target / sector, actor (as publicly attributed), what happened, lesson] */
+const INCIDENTS=[
+[1988,'Morris worm','worm','Early internet','Robert T. Morris','A self-replicating program spread across the young internet and slowed or crashed thousands of machines.','Led to the creation of the first CERT/CC.'],
+[2000,'ILOVEYOU','worm','Global email users','Two Philippine students','A love-letter email worm spread worldwide in days, overwriting files and costing billions.','People open what looks personal; email attachments need filtering.'],
+[2003,'SQL Slammer','worm','Internet / SQL Server','Unknown','A 376-byte worm saturated networks within minutes, disrupting ATMs and flights.','A patch had existed for months: patching speed matters.'],
+[2007,'Estonia cyberattacks','botnet','Government, banks, media','Attributed to Russian-linked actors','Weeks of DDoS attacks disrupted Estonian websites after a political dispute.','Prompted NATO\'s cyber defence centre in Tallinn.'],
+[2010,'Stuxnet at Natanz','worm','Nuclear enrichment, Iran','Widely attributed to the US and Israel','Malware altered centrifuge speeds while reporting normal values, physically damaging equipment.','Cyber attacks can cause physical destruction; air gaps aren\'t enough.'],
+[2012,'Saudi Aramco Shamoon','wiper','Energy','Attributed to Iran-linked actors','Tens of thousands of workstations were wiped in one of the most destructive attacks of its time.','Have offline recovery plans and segmentation.'],
+[2013,'Target breach','banking','Retail, USA','Cybercriminals','Attackers got in through an HVAC contractor and stole about 40 million payment card details from point-of-sale systems.','Third-party access is a major risk.'],
+[2013,'Yahoo breaches','stealer','Technology','State-sponsored and criminal actors','Breaches from 2013–2014, disclosed in 2016–2017, affected all 3 billion Yahoo accounts.','Disclosure delays damage trust and company value.'],
+[2014,'Sony Pictures attack','wiper','Entertainment','Attributed by the US to North Korea','Data was stolen and leaked, and systems wiped, ahead of a film release.','Cyber attacks can be used for political coercion.'],
+[2014,'Heartbleed (CVE-2014-0160)','stealer','OpenSSL users worldwide','Vulnerability disclosure','A bug in OpenSSL let anyone read server memory, exposing keys and passwords on a huge share of web servers.','Critical open-source projects need funding and review.'],
+[2015,'US Office of Personnel Management','rat','Government, USA','Attributed to China-linked actors','Records of about 21.5 million people, including security-clearance files and fingerprints, were stolen.','Sensitive government data needs modern controls like MFA and encryption.'],
+[2015,'Ukraine power grid','rat','Energy, Ukraine','Sandworm (attributed to Russia\'s GRU)','Attackers remotely opened breakers, cutting power to around 225,000 customers.','The first confirmed cyber attack to cause a power outage.'],
+[2016,'Bangladesh Bank heist','trojan','Banking / SWIFT','Lazarus Group (North Korea)','Fraudulent SWIFT transfers of nearly $1 billion were attempted; about $81 million was stolen.','Payment systems need strong local controls and monitoring.'],
+[2016,'Dyn DNS DDoS','botnet','Internet infrastructure','Mirai botnet operators','IoT devices flooded the Dyn DNS provider, making major websites unreachable across the US and Europe.','Insecure IoT devices threaten everyone.'],
+[2017,'WannaCry','ransomware','Global; healthcare hit hard','Attributed to North Korea','A ransomware worm using EternalBlue hit over 200,000 systems in about 150 countries; a "kill switch" domain slowed it.','Patch old systems and disable SMBv1.'],
+[2017,'NotPetya','wiper','Global companies (Maersk, Merck)','Sandworm (attributed to Russia\'s GRU)','A wiper spread through a hijacked Ukrainian software update and caused an estimated $10 billion in damage.','Supply-chain risk; destructive attacks spread beyond their target.'],
+[2017,'Equifax breach','stealer','Credit bureau, USA','Attributed to Chinese military hackers','An unpatched Apache Struts flaw exposed personal data of about 147 million people.','Know your assets and patch internet-facing systems fast.'],
+[2017,'TRITON at a petrochemical plant','rat','Industrial safety, Saudi Arabia','Attributed to a Russian research institute','Attackers targeted safety controllers; a fault triggered a safe shutdown before harm.','Safety systems are now targets.'],
+[2018,'Marriott / Starwood breach','stealer','Hospitality','Attributed to China-linked actors','A breach that began in 2014 exposed guest records of hundreds of millions of people, including passport numbers.','Security due diligence during acquisitions.'],
+[2018,'PyeongChang Olympics','wiper','Sports / events','Attributed to Russia\'s GRU','Olympic Destroyer disrupted Wi-Fi, ticketing and the website during the opening ceremony.','Major events are prime targets; prepare resilience.'],
+[2019,'Capital One breach','stealer','Banking / cloud','A former cloud employee','An SSRF flaw and over-permissive cloud role exposed data of about 100 million people in the US and 6 million in Canada.','Cloud IAM and SSRF defences matter.'],
+[2020,'Twitter account hijack','social','Social media','Teenage attackers','Phone social engineering of staff led to high-profile accounts tweeting a Bitcoin scam.','Internal admin tools need strong controls.'],
+[2020,'SolarWinds Sunburst','rat','Government and enterprise','Attributed to Russia\'s SVR (APT29)','A trojanised Orion update was sent to about 18,000 customers; a smaller number of high-value targets were then exploited.','Supply-chain integrity and build security.'],
+[2021,'Colonial Pipeline','ransomware','Energy, USA','DarkSide','A compromised VPN password without MFA led to ransomware and a shutdown of the largest US fuel pipeline for several days.','MFA on remote access; IT incidents can halt OT operations.'],
+[2021,'Kaseya VSA','ransomware','Managed service providers','REvil','Ransomware pushed through IT management software reached around 1,500 downstream businesses.','MSP access is a high-value target.'],
+[2021,'Microsoft Exchange ProxyLogon','rat','Email servers worldwide','Hafnium (attributed to China) and others','Zero-days in on-premises Exchange were mass-exploited to plant web shells on tens of thousands of servers.','Internet-facing servers need emergency patching processes.'],
+[2021,'Log4Shell (CVE-2021-44228)','rat','Java software worldwide','Many actors','A flaw in the Log4j logging library allowed remote code execution in countless products.','Know your dependencies (SBOMs).'],
+[2022,'Viasat KA-SAT attack','wiper','Satellite communications','Attributed to Russia','AcidRain wiped thousands of satellite modems at the start of the invasion of Ukraine, also affecting wind turbines in Germany.','Satellite and space systems are part of the battlefield.'],
+[2022,'Ronin bridge hack','blockchain','Crypto gaming (Axie Infinity)','Lazarus Group (North Korea)','Attackers took control of validator keys and stole about $625 million in cryptocurrency.','Concentrated keys are a single point of failure.'],
+[2022,'Uber breach','social','Technology','Lapsus$-linked attacker','MFA push fatigue and a WhatsApp message gave an attacker access to internal systems.','Use phishing-resistant MFA.'],
+[2022,'Costa Rica government ransomware','ransomware','Government','Conti, then Hive','Ransomware disrupted tax, customs and health systems; the country declared a national emergency.','Nations need national incident response capacity.'],
+[2023,'MOVEit Transfer mass exploitation','ransomware','File transfer users worldwide','Cl0p','A zero-day in MOVEit let attackers steal data from thousands of organisations.','Third-party software can expose many organisations at once.'],
+[2023,'3CX supply-chain attack','rat','Business phone software','Attributed to North Korea','A trojanised desktop app was itself the result of an earlier supply-chain compromise: a "double" supply-chain attack.','Verify and monitor even signed vendor software.'],
+[2023,'MGM Resorts','ransomware','Hospitality','Scattered Spider with ALPHV','A help-desk social engineering call led to a major outage of hotel and casino systems.','Strengthen help-desk identity verification.'],
+[2024,'Change Healthcare','ransomware','Healthcare, USA','ALPHV/BlackCat','A portal without MFA led to a ransomware attack that disrupted US prescription and claims processing for weeks.','MFA everywhere; concentration risk in critical services.'],
+[2024,'XZ Utils backdoor discovered','supply','Linux ecosystem','Unknown ("Jia Tan")','A years-long effort to backdoor a core compression library was found by a Microsoft engineer investigating a slight SSH slowdown.','Open-source maintainers need support; curiosity saves the day.'],
+[2024,'Snowflake customer breaches','stealer','Cloud data customers','Financially motivated actors','Credentials stolen by infostealers, on accounts without MFA, were used to steal data from many Snowflake customers.','Infostealers + no MFA = mass breaches.'],
+[2024,'Salt Typhoon telecom intrusions','spyware','Telecommunications','Attributed to China','State-backed hackers breached multiple US telecom providers, including lawful-intercept systems.','Critical infrastructure needs long-term hardening.'],
+[2025,'Bybit exchange theft','blockchain','Cryptocurrency exchange','Attributed by the FBI to North Korea','About $1.5 billion in Ether was stolen after attackers compromised a wallet interface, the largest crypto theft on record.','Verify what you sign, even in multi-signature setups.'],
+[2025,'Marks & Spencer cyberattack','ransomware','Retail, UK','Linked to Scattered Spider','A social-engineering-led ransomware attack halted online orders for weeks.','Third-party help desks need strong verification.'],
+[2025,'Jaguar Land Rover cyberattack','ransomware','Automotive manufacturing, UK','Claimed by a Scattered Spider-linked group','An attack shut down global production lines for weeks, affecting suppliers across the UK.','Cyber resilience is business continuity.'],
+];
+
+/* KNOWLEDGE LADDER: levels 0–6. [level, title, explanation, key ideas] */
+const LEVELS=['Start here','Foundations','Systems & networks','Cryptography','Secure software','Attack & defence','Deep theory'];
+const LEARN=[
+[0,'What is cyber security?','Cyber security is the practice of protecting computers, networks, data and people from digital attacks, damage and unauthorised access. It covers technology, processes and human behaviour.',['Protect: data, systems, people','Detect: notice attacks quickly','Respond and recover: limit damage and get back to normal']],
+[0,'Why does it matter?','Almost everything now runs on computers: banks, hospitals, power, phones, exams. When they are attacked, money is stolen, services stop and privacy is lost.',['Cybercrime is a global industry','Critical infrastructure is a target','Everyone is a target, not only big companies']],
+[0,'Who are the attackers?','Attackers range from curious beginners to organised criminal gangs and state-sponsored teams. Their motives include money, espionage, activism, revenge and disruption.',['Cybercriminals (money)','Nation-state APTs (espionage, sabotage)','Hacktivists (causes)','Insiders (access + grievance)','Script kiddies (thrills)']],
+[0,'Staying safe as a person','Most attacks start with people. A few habits stop most of them.',['Use a password manager and unique passwords','Turn on MFA, ideally passkeys or an app','Update your devices','Think before you click','Back up important files']],
+[1,'The CIA triad','The three core goals of security: Confidentiality (only authorised people see data), Integrity (data isn\'t changed improperly) and Availability (systems work when needed).',['Confidentiality: encryption, access control','Integrity: hashes, signatures, audit trails','Availability: redundancy, backups, DDoS protection']],
+[1,'Authentication, authorisation, accounting (AAA)','Authentication proves who you are, authorisation decides what you may do, and accounting records what you did.',['Something you know / have / are','Least privilege','Logging and audit']],
+[1,'Risk = threat × vulnerability × impact','Security is about managing risk, not eliminating it. A risk needs a threat that can exploit a vulnerability to cause impact.',['Assets and their value','Likelihood and impact','Treat: avoid, reduce, transfer, accept']],
+[1,'Defence in depth','Layers of independent controls so that one failure doesn\'t lead to a breach, like a castle with walls, a moat and guards.',['Physical, technical, administrative controls','Preventive, detective, corrective','No single point of failure']],
+[1,'Least privilege & zero trust','Give every user and system only the access it needs. Zero trust goes further: never trust by network location, always verify every request.',['Verify explicitly','Use least-privilege access','Assume breach (NIST SP 800-207)']],
+[1,'Security frameworks','Frameworks give organisations a structured way to manage security.',['NIST Cybersecurity Framework 2.0: Govern, Identify, Protect, Detect, Respond, Recover','ISO/IEC 27001 information security management','CIS Critical Security Controls']],
+[2,'How the internet works','To defend networks you need to understand how data moves: layers, addresses, ports and protocols.',['OSI and TCP/IP models','IP, TCP, UDP, ports','DNS, HTTP(S), TLS']],
+[2,'Network security controls','Tools that filter, watch and separate traffic.',['Firewalls and next-gen firewalls','IDS/IPS','Segmentation, VLANs, VPNs, NAC']],
+[2,'Operating system security','Windows, Linux and macOS each have their own security models: users, permissions, processes and logging.',['File permissions and access control lists','Patching and hardening (CIS Benchmarks)','Windows event logs, Linux auditd, Sysmon']],
+[2,'Active Directory & identity','Most companies run on Active Directory or Entra ID. Attackers love it because it controls everything.',['Domains, users, groups, GPOs','Kerberos and NTLM','Tiered administration, PAM']],
+[2,'Cloud security basics','In the cloud, security is shared between provider and customer.',['Shared responsibility model','IAM is the new perimeter','Misconfiguration is the top risk']],
+[3,'Symmetric encryption','One shared key encrypts and decrypts. Fast and used for bulk data.',['AES (block cipher), ChaCha20 (stream cipher)','Modes: GCM is authenticated','Key management is the hard part']],
+[3,'Asymmetric (public-key) cryptography','A key pair: a public key to encrypt or verify, a private key to decrypt or sign. Solves key exchange.',['RSA, Diffie–Hellman, elliptic curves (ECDH, Ed25519)','Digital signatures','Based on hard maths problems']],
+[3,'Hash functions','Turn any data into a fixed-size fingerprint. Easy to compute, infeasible to reverse or collide.',['SHA-256, SHA-3, BLAKE3','Integrity checks, signatures','Passwords need slow hashes: Argon2id, bcrypt']],
+[3,'PKI, certificates & TLS','Public Key Infrastructure binds public keys to identities with certificates signed by trusted authorities. TLS uses it to secure the web.',['Certificate authorities, chains of trust','TLS 1.3 handshake','Certificate transparency']],
+[3,'Post-quantum cryptography','Large quantum computers could break RSA and elliptic curves using Shor\'s algorithm. New standards resist both classical and quantum attacks.',['NIST FIPS 203 ML-KEM (Kyber), FIPS 204 ML-DSA (Dilithium), FIPS 205 SLH-DSA (SPHINCS+)','Lattice problems: LWE, Module-LWE','Hybrid key exchange and crypto-agility']],
+[4,'OWASP Top 10','The most important web application security risks, updated by the OWASP community.',['Broken access control','Cryptographic failures','Injection','Insecure design','Security misconfiguration']],
+[4,'Secure development lifecycle (SDLC)','Build security into every stage of software development instead of testing it in at the end.',['Requirements and threat modelling','Secure coding and code review','SAST, DAST, SCA, fuzzing','DevSecOps automation']],
+[4,'Threat modelling','A structured way of asking "what could go wrong?" before building a system.',['STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege','Data-flow diagrams and trust boundaries','Attack trees, PASTA']],
+[4,'Memory safety','Most critical vulnerabilities in C and C++ code are memory-safety bugs. Languages like Rust remove whole classes of them.',['Buffer overflows, use-after-free','Mitigations: ASLR, DEP, CFI','Memory-safe languages']],
+[5,'Cyber kill chain','A model of the stages of an intrusion, from reconnaissance to actions on objectives. Break any link and the attack fails.',['Reconnaissance, Weaponisation, Delivery','Exploitation, Installation','Command & control, Actions on objectives']],
+[5,'MITRE ATT&CK','A knowledge base of real-world attacker tactics and techniques used by defenders and red teams everywhere.',['14 enterprise tactics: Reconnaissance → Impact','Techniques and sub-techniques','Mapping detections to techniques']],
+[5,'Penetration testing methodology','Ethical hacking follows a structured, authorised process.',['Scope and rules of engagement','Recon, scanning, exploitation, post-exploitation','Reporting with risk ratings (CVSS)','Standards: PTES, OSSTMM, OWASP WSTG']],
+[5,'Security operations (SOC)','A SOC monitors, detects and responds to threats around the clock.',['SIEM, EDR/XDR, SOAR','Alert triage and tuning','Threat hunting and detection engineering']],
+[5,'Incident response','A prepared, practised plan to handle breaches.',['NIST SP 800-61: Preparation; Detection & analysis; Containment, eradication & recovery; Post-incident activity','Playbooks and tabletop exercises','Communication and legal duties']],
+[5,'Digital forensics','Collecting and analysing digital evidence in a way that stands up in court.',['Order of volatility: memory before disk','Chain of custody','Disk, memory, network, mobile and cloud forensics']],
+[5,'Malware analysis & reverse engineering','Understanding what malicious software does and how to detect it.',['Static analysis: strings, imports, disassembly','Dynamic analysis: sandboxes, debuggers','YARA rules and IOCs']],
+[5,'Threat intelligence','Evidence-based knowledge about threats that helps defenders make decisions.',['Strategic, operational, tactical intelligence','IOCs vs TTPs (Pyramid of Pain)','STIX/TAXII sharing']],
+[6,'Formal security models','Mathematical models that define what "secure" means for a system.',['Bell–LaPadula: confidentiality ("no read up, no write down")','Biba: integrity ("no read down, no write up")','Clark–Wilson: well-formed transactions','Brewer–Nash (Chinese Wall)']],
+[6,'Provable security','Proving that breaking a scheme is at least as hard as solving a known hard problem.',['Reductions and security games','IND-CPA, IND-CCA2, EUF-CMA','Random oracle vs standard model']],
+[6,'Lattice-based cryptography','The mathematics behind most post-quantum standards.',['Learning With Errors (LWE), Ring/Module-LWE','Shortest Vector Problem; reduction algorithms (LLL, BKZ)','Parameter selection and side-channel resistance']],
+[6,'Information theory & entropy','Shannon\'s theory measures uncertainty: the basis of password strength and perfect secrecy.',['Entropy in bits','One-time pad: perfect secrecy','Min-entropy for randomness']],
+[6,'Side-channel theory','Secrets can leak through timing, power, electromagnetic emissions, caches and speculation.',['Constant-time programming','Masking and hiding countermeasures','Microarchitectural attacks']],
+[6,'Formal verification','Using mathematics and proof tools to show software or protocols are correct.',['Model checking (e.g. TLA+)','Protocol verifiers (ProVerif, Tamarin)','Verified systems (seL4, HACL*)']],
+[6,'Adversarial machine learning','The science of attacking and defending AI systems.',['Evasion, poisoning, extraction, inference attacks','Robustness and certified defences','Differential privacy']],
+[6,'Game theory & economics of security','Attackers and defenders as rational players; why security fails due to incentives.',['Attacker–defender games','Externalities and moral hazard','Cyber insurance economics']],
+[6,'Byzantine fault tolerance & consensus','How distributed systems agree even when some participants are malicious.',['Byzantine Generals Problem','PBFT, Proof-of-Work, Proof-of-Stake','Safety vs liveness']],
+];
+
+/* GLOSSARY: [term, definition] */
+const GLOSSARY=[
+['APT','Advanced Persistent Threat: a skilled, well-resourced attacker (often state-backed) that stays hidden in a network for a long time.'],
+['Attack surface','All the points where an attacker could try to get in.'],
+['Backdoor','A hidden way to bypass normal authentication.'],
+['Blue team','Defenders who protect and monitor systems.'],
+['Botnet','A network of infected devices controlled by an attacker.'],
+['Bug bounty','A programme that rewards people for responsibly reporting vulnerabilities.'],
+['C2 (command and control)','Infrastructure attackers use to control compromised systems.'],
+['CVE','Common Vulnerabilities and Exposures: a unique ID for a publicly known vulnerability, such as CVE-2021-44228.'],
+['CVSS','Common Vulnerability Scoring System: rates vulnerability severity from 0 to 10.'],
+['CWE','Common Weakness Enumeration: a list of software weakness types.'],
+['Cyber hygiene','Basic everyday security practices like patching and strong passwords.'],
+['Dark web','Parts of the internet reachable only with special software like Tor, often used by criminal markets.'],
+['Data breach','An incident where data is accessed or stolen without authorisation.'],
+['DFIR','Digital Forensics and Incident Response.'],
+['DLP','Data Loss Prevention: tools that stop sensitive data leaving the organisation.'],
+['DMARC','Email authentication policy that tells receivers what to do with mail failing SPF/DKIM checks.'],
+['EDR / XDR','Endpoint Detection and Response / Extended Detection and Response: tools that detect and respond to threats on devices and across sources.'],
+['Encryption','Turning readable data into unreadable ciphertext that only key holders can reverse.'],
+['Exploit','Code or a technique that takes advantage of a vulnerability.'],
+['False positive','An alert that wrongly flags safe activity as malicious.'],
+['Firewall','A system that filters network traffic using rules.'],
+['Hardening','Reducing a system\'s attack surface by removing unnecessary features and securing settings.'],
+['Honeypot','A decoy system designed to attract and study attackers.'],
+['IOC','Indicator of Compromise: evidence such as a hash, IP or domain that suggests an intrusion.'],
+['IAM','Identity and Access Management.'],
+['Kill switch','A mechanism that stops malware from running, like WannaCry\'s domain check.'],
+['Lateral movement','Moving through a network after the first compromise.'],
+['MDR','Managed Detection and Response: an outsourced SOC service.'],
+['MFA','Multi-factor authentication: requiring two or more types of proof to log in.'],
+['OSINT','Open-Source Intelligence: information gathered from public sources.'],
+['Passkey','A phishing-resistant replacement for passwords based on public-key cryptography (FIDO2/WebAuthn).'],
+['Patch','A software update that fixes bugs or vulnerabilities.'],
+['Payload','The part of malware or an exploit that performs the malicious action.'],
+['Penetration test','An authorised simulated attack to find and prove weaknesses.'],
+['Phishing','Deceptive messages that trick people into revealing information or installing malware.'],
+['Purple team','Red and blue teams working together to improve detection.'],
+['Red team','A team that emulates real adversaries to test an organisation\'s defences.'],
+['Sandbox','An isolated environment for safely running suspicious files.'],
+['SBOM','Software Bill of Materials: a list of all components in a piece of software.'],
+['SIEM','Security Information and Event Management: collects and analyses logs to detect threats.'],
+['SOAR','Security Orchestration, Automation and Response.'],
+['SOC','Security Operations Centre.'],
+['Threat actor','A person or group carrying out an attack.'],
+['Threat hunting','Proactively searching for hidden threats that tools have not detected.'],
+['TTPs','Tactics, Techniques and Procedures: how attackers operate.'],
+['VAPT','Vulnerability Assessment and Penetration Testing.'],
+['Vulnerability','A weakness that can be exploited.'],
+['WAF','Web Application Firewall: filters malicious web requests.'],
+['YARA','A rule language for identifying and classifying malware.'],
+['Zero-day','A vulnerability unknown to the vendor, with no patch available.'],
+['Zero trust','A model that never trusts by default and verifies every request.']];
+
+/* JOB ROLES: [title, level 1-6, track, what you do, key skills, certifications] */
+const RLEVELS=['','Entry','Junior','Mid-level','Senior','Lead / principal','Executive'];
+const TRACKS={ops:'Security operations',off:'Offensive security',dfir:'Forensics & incident response',eng:'Security engineering',app:'Application security',cloud:'Cloud security',grc:'Governance, risk & compliance',intel:'Threat intelligence & research',crypto:'Cryptography',ot:'OT / ICS & IoT',lead:'Leadership'};
+const ROLES=[
+['IT support / help desk with security duties',1,'ops','Resets accounts safely, spots phishing reports and keeps devices patched. A common first step into security.','Windows, networking basics, customer service','CompTIA A+, Network+'],
+['SOC analyst (Tier 1)',1,'ops','Watches alerts in the SIEM, triages them and escalates real incidents.','Log analysis, networking, ticketing, curiosity','CompTIA Security+, CySA+, Blue Team Level 1'],
+['Security awareness coordinator',1,'grc','Runs phishing simulations and training so staff become a strong defence.','Communication, training design, basic security','Security+, SANS SSAP'],
+['GRC analyst',1,'grc','Maintains policies, risk registers and compliance evidence.','Frameworks (ISO 27001, NIST), writing, organisation','Security+, ISO 27001 Foundation'],
+['Junior penetration tester',2,'off','Tests web apps and networks under supervision and writes findings.','Linux, networking, web basics, scripting','eJPT, CompTIA PenTest+, OSCP (target)'],
+['Vulnerability management analyst',2,'ops','Scans systems, prioritises vulnerabilities and tracks patching.','Scanners (Nessus, Qualys), CVSS, asset management','Security+, CySA+'],
+['SOC analyst (Tier 2)',2,'ops','Investigates escalated incidents and tunes detections.','EDR, SIEM queries, Windows internals','GCIH, CySA+, BTL2'],
+['Security engineer (associate)',2,'eng','Deploys and maintains firewalls, EDR, email security and other tools.','Networking, scripting, system administration','Security+, vendor certs, CCNA Security'],
+['Cloud security associate',2,'cloud','Reviews cloud configurations and fixes misconfigurations.','AWS/Azure/GCP basics, IAM, IaC','AWS Security Specialty, AZ-500'],
+['Penetration tester',3,'off','Leads web, network, mobile and API tests and explains risk to clients.','Exploitation, Burp Suite, Active Directory, reporting','OSCP, OSWE, CRTP, GPEN'],
+['Incident responder',3,'dfir','Contains and investigates breaches and coordinates recovery.','Forensics, EDR, memory analysis, calm under pressure','GCIH, GCFA, ECIH'],
+['Digital forensics examiner',3,'dfir','Collects and analyses digital evidence for investigations and courts.','Disk, memory and mobile forensics, chain of custody','GCFE, GCFA, EnCE, CHFI'],
+['Malware analyst',3,'dfir','Analyses malicious files, writes detections and reports on behaviour.','Assembly, debuggers, sandboxes, YARA','GREM, eCMAP'],
+['Threat hunter',3,'ops','Searches for hidden attackers using hypotheses and ATT&CK.','Data analysis, KQL/SPL, adversary techniques','GCFA, GCIA, GCTI'],
+['Threat intelligence analyst',3,'intel','Tracks threat actors and turns data into actionable intelligence.','OSINT, analytic writing, MITRE ATT&CK, STIX','GCTI, CTIA'],
+['Application security engineer',3,'app','Reviews code, runs security testing in pipelines and coaches developers.','Secure coding, SAST/DAST, threat modelling','OSWE, GWAPT, CSSLP'],
+['Detection engineer',3,'ops','Builds and tests high-quality detection rules as code.','Sigma, KQL/SPL, ATT&CK, scripting','GCDA, GCIA'],
+['Cloud security engineer',3,'cloud','Designs secure cloud architectures and guardrails.','IAM, Terraform, Kubernetes, CSPM','CCSP, AWS Security Specialty, CKS'],
+['IoT / embedded security engineer',3,'ot','Tests and secures devices, firmware and hardware interfaces.','Embedded systems, UART/JTAG, firmware analysis','GICSP, OSCP + hardware training'],
+['OT / ICS security engineer',3,'ot','Protects industrial control systems in power, water and manufacturing.','ICS protocols, IEC 62443, safety culture','GICSP, GRID, ISA/IEC 62443'],
+['Security auditor',3,'grc','Audits controls against standards and regulations.','Audit methods, ISO 27001, PCI DSS','CISA, ISO 27001 Lead Auditor'],
+['Privacy / data protection officer',3,'grc','Ensures personal data is handled lawfully (e.g. GDPR, Sri Lanka\'s PDPA).','Privacy law, DPIAs, policy','CIPP/E, CIPM, CDPSE'],
+['Red team operator',4,'off','Emulates real adversaries end-to-end to test detection and response.','C2 frameworks, evasion, AD attacks, OPSEC','OSEP, CRTO, CRTE'],
+['Exploit developer / vulnerability researcher',4,'intel','Finds new vulnerabilities and writes exploits for them.','Reverse engineering, fuzzing, C/C++, assembly','OSED, OSEE'],
+['Reverse engineer',4,'dfir','Takes apart software and firmware to understand exactly how it works.','IDA/Ghidra, assembly, binary formats','GREM, OSED'],
+['Senior security architect',4,'eng','Designs security for whole organisations and major systems.','Architecture, zero trust, cloud, communication','CISSP-ISSAP, SABSA, TOGAF'],
+['Cryptographer / cryptography engineer',4,'crypto','Designs, implements and reviews cryptographic systems, including post-quantum migration.','Mathematics, protocols, constant-time code','Advanced degree typically; no single cert'],
+['AI security engineer',4,'eng','Secures AI systems and LLM applications; red-teams models.','ML basics, prompt injection, threat modelling','Emerging: vendor and OWASP LLM training'],
+['DFIR lead',5,'dfir','Leads major incident investigations and the response team.','Leadership, forensics, crisis communication','GCFA, GNFA, GCIH'],
+['Principal security researcher',5,'intel','Publishes original research and shapes industry knowledge.','Deep specialism, writing, public speaking','Track record of research'],
+['Red team lead',5,'off','Plans and leads adversary emulation campaigns.','Leadership, adversary emulation, risk management','OSEP, CRTL'],
+['SOC manager',5,'ops','Runs the security operations centre: people, process and technology.','Leadership, metrics, incident management','CISSP, GCIH, CISM'],
+['Security engineering manager',5,'eng','Leads teams that build and run security platforms.','Engineering leadership, roadmaps','CISSP, CISM'],
+['Head of GRC / risk',5,'grc','Owns enterprise risk and compliance programmes.','Risk management, regulation, board communication','CRISC, CISM, CISSP'],
+['Chief Information Security Officer (CISO)',6,'lead','Owns the organisation\'s security strategy, budget and risk, reporting to the board.','Business strategy, risk, leadership, communication','CISSP, CISM, CCISO'],
+['Chief Security Officer / Chief Trust Officer',6,'lead','Leads physical and cyber security, sometimes privacy and trust, across the organisation.','Executive leadership, crisis management','CISSP, CPP'],
+['National cyber security agency leader',6,'lead','Directs national cyber defence, policy and international cooperation.','Policy, diplomacy, national security','Career experience']];
+
+/* SERVICES: [group, name, what you get] */
+const SVC_GROUPS={off:['Offensive security','⚔️'],def:['Managed defence','🛡️'],dfir:['Forensics & response','🔎'],cloud:['Cloud & application','☁️'],grc:['Governance, risk & compliance','📋'],spec:['Specialist security','🧪'],people:['People & training','🎓']};
+const SERVICES=[
+['off','Vulnerability Assessment & Penetration Testing (VAPT)','Find and prove weaknesses across networks, servers and applications, with a prioritised fix plan.'],
+['off','Web application penetration testing','In-depth testing against OWASP WSTG, including business-logic flaws scanners miss.'],
+['off','API security testing','REST and GraphQL testing for BOLA, authentication and data-exposure issues.'],
+['off','Mobile app penetration testing','Android and iOS testing against OWASP MASVS.'],
+['off','Network & infrastructure testing','External and internal tests, including Active Directory attack paths.'],
+['off','Red team operations','Full adversary emulation to test your people, processes and detection.'],
+['off','Purple teaming','Attack and defence together, improving detections technique by technique.'],
+['off','Social engineering & phishing simulation','Realistic phishing, vishing and physical tests with training follow-up.'],
+['off','Wireless security testing','Wi-Fi, Bluetooth and RFID assessments.'],
+['def','24/7 managed detection & response (MDR)','Round-the-clock monitoring and response by our analysts.'],
+['def','SOC-as-a-service & SIEM management','We build, tune and run your SIEM and detection content.'],
+['def','Threat hunting','Hypothesis-led hunts for attackers your tools haven\'t caught.'],
+['def','Threat intelligence & dark-web monitoring','Watch for leaked credentials, data and threats targeting your brand.'],
+['def','Attack surface management','Continuous discovery of your internet-facing assets and exposures.'],
+['dfir','Incident response retainer','Guaranteed fast response when you\'re attacked, plus readiness exercises.'],
+['dfir','Digital forensics','Evidence collection and analysis across disk, memory, mobile and cloud, with court-ready reporting.'],
+['dfir','Malware analysis','Find out exactly what a malicious file does and how to detect and remove it.'],
+['dfir','Reverse engineering','Binary, firmware and protocol analysis for security assessment and research.'],
+['dfir','Ransomware recovery & negotiation support','Containment, recovery planning and expert guidance during extortion.'],
+['dfir','Compromise assessment','Confirm whether attackers are already inside your environment.'],
+['cloud','Cloud security assessment','AWS, Azure and GCP configuration and architecture reviews.'],
+['cloud','Kubernetes & container security','Cluster hardening, image scanning and runtime protection.'],
+['cloud','Secure code review','Manual and automated review of your source code.'],
+['cloud','DevSecOps implementation','Security built into CI/CD: SAST, DAST, SCA, secrets scanning and SBOMs.'],
+['cloud','Threat modelling workshops','Design-stage risk analysis using STRIDE and attack trees.'],
+['grc','ISO/IEC 27001 implementation & audit readiness','From gap analysis to certification support.'],
+['grc','PCI DSS, SOC 2 & regulatory compliance','Readiness assessments and evidence preparation.'],
+['grc','Data protection & privacy (GDPR, Sri Lanka PDPA)','Privacy programmes, DPIAs and data mapping.'],
+['grc','Cyber risk assessment','Identify, rate and prioritise your cyber risks.'],
+['grc','Virtual CISO (vCISO)','Senior security leadership on a part-time basis.'],
+['grc','Business continuity & tabletop exercises','Practise your response to realistic cyber crises.'],
+['spec','OT / ICS security','Assessments and monitoring for industrial and critical-infrastructure environments.'],
+['spec','IoT & hardware security testing','Firmware, hardware interfaces and device ecosystem testing.'],
+['spec','AI & LLM security testing','Red teaming for prompt injection, data leakage and unsafe agent actions.'],
+['spec','Post-quantum cryptography readiness','Crypto inventory, risk assessment and migration roadmap to ML-KEM and ML-DSA.'],
+['spec','Blockchain & smart-contract audits','Code review and testing of smart contracts and wallets.'],
+['spec','AI-powered threat prediction platform','Our threat intelligence platform that predicts attacks before they land.'],
+['people','Security awareness training','Engaging training that changes behaviour, not just ticks boxes.'],
+['people','Technical workshops & bootcamps','Hands-on training in pentesting, DFIR, cloud and secure coding.'],
+['people','Executive & board cyber briefings','Plain-language risk briefings for leaders.'],
+['people','University & student programmes','Guest lectures, CTF competitions and internships for future defenders.']];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LVN=['','Basic','Intermediate','Advanced','Nation-state grade'];
+const EXTRA_T={social:'Social engineering',supply:'Supply chain',blockchain:'Crypto theft'};
+const tname=k=>MCATS[k]?MCATS[k][0]:EXTRA_T[k]||k;
+function flash(el){if(!el)return;el.classList.add('hl');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el.classList.remove('hl'),2600)}
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+$('burger').onclick=()=>{const o=$('links').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>$('links').classList.remove('open'));
+const tel='tel:'+CONTACT.hotline.replace(/[^\d+]/g,'');
+$('sosTel').textContent=CONTACT.hotline;$('sosTel').href=tel;$('callNow').href=tel;
+$('fcontact').textContent=`${CONTACT.email} · ${CONTACT.hotline}`;
+
+/* ================= KPIs ================= */
+$('kpis').innerHTML=[[ATTACKS.length,'attack techniques','attacks'],[MALWARE.length,'malware families','malware'],[Object.keys(MCATS).length,'malware categories','malware'],[INCIDENTS.length,'major incidents','incidents'],[ROLES.length,'career roles','careers'],[SERVICES.length,'security services','services']]
+ .map(([n,l,h])=>`<a href="#${h}"><b>${n}</b><span>${l}</span></a>`).join('');
+
+/* ================= ATTACK ENCYCLOPEDIA ================= */
+const A={dom:'all',lv:0,q:'',limit:24};
+function drawAttacks(){
+  const base=ATTACKS.map((a,i)=>[a,i]).filter(([a])=>(!A.lv||a[2]===A.lv)&&(!A.q||(a[0]+' '+a[3]+' '+a[4]+' '+a[5]).toLowerCase().includes(A.q)));
+  $('adoms').innerHTML=`<button class="chip" aria-pressed="${A.dom==='all'}" data-d="all">All domains <small>${base.length}</small></button>`+Object.entries(DOMAINS).map(([k,[n,ic]])=>`<button class="chip" aria-pressed="${A.dom===k}" data-d="${k}">${ic} ${n} <small>${base.filter(([a])=>a[1]===k).length}</small></button>`).join('');
+  $('alevels').innerHTML=['All levels',...LVN.slice(1)].map((l,i)=>`<button class="chip" aria-pressed="${A.lv===i}" data-l="${i}">${i?`<span class="lv lv${i}">${l}</span>`:l}</button>`).join('');
+  const list=base.filter(([a])=>A.dom==='all'||a[1]===A.dom);
+  $('acount').textContent=`${list.length} attack${list.length===1?'':'s'}${A.dom!=='all'?' in '+DOMAINS[A.dom][0]:''}${A.lv?' · '+LVN[A.lv]:''}`;
+  $('acards').innerHTML=list.slice(0,A.limit).map(([a,i])=>`<details class="card" id="atk-${i}"><summary><div class="top"><span class="lv lv${a[2]}">${LVN[a[2]]}</span><span class="dom">${DOMAINS[a[1]][1]} ${DOMAINS[a[1]][0]}</span></div><h3>${esc(a[0])}</h3><p>${esc(a[3])}</p><span class="hint">How to defend ↓</span></summary>
+    <div class="more"><b>Defend</b>${esc(a[4])}${a[5]&&a[5]!=='—'?`<div class="ref">Ref: ${esc(a[5])}</div>`:''}</div></details>`).join('')||`<p style="color:var(--ink2)">No attacks match. Try a broader filter.</p>`;
+  $('amore').innerHTML=list.length>A.limit?`<button class="btn btn-o" id="amoreBtn">Show ${Math.min(24,list.length-A.limit)} more of ${list.length-A.limit}</button>`:''}
+$('adoms').onclick=e=>{const b=e.target.closest('[data-d]');if(b){A.dom=b.dataset.d;A.limit=24;drawAttacks()}};
+$('alevels').onclick=e=>{const b=e.target.closest('[data-l]');if(b){A.lv=+b.dataset.l;A.limit=24;drawAttacks()}};
+let at;$('aq').oninput=e=>{clearTimeout(at);at=setTimeout(()=>{A.q=e.target.value.trim().toLowerCase();A.limit=24;drawAttacks()},120)};
+$('amore').onclick=e=>{if(e.target.id==='amoreBtn'){A.limit+=24;drawAttacks()}};
+drawAttacks();
+
+/* ================= MALWARE ================= */
+let mcat='ransomware';
+function drawMcats(){
+  $('mcats').innerHTML=Object.entries(MCATS).map(([k,[n,ic]])=>`<button aria-pressed="${k===mcat}" data-c="${k}"><i>${ic}</i><b>${n}</b><small>${MALWARE.filter(m=>m[1]===k).length} families</small></button>`).join('');
+  const [n,ic,what,spread,def]=MCATS[mcat],fams=MALWARE.map((m,i)=>[m,i]).filter(([m])=>m[1]===mcat).sort((a,b)=>a[0][2]-b[0][2]),incs=INCIDENTS.map((x,i)=>[x,i]).filter(([x])=>x[2]===mcat);
+  $('mdetail').innerHTML=`<div class="panel"><h3><span>${ic}</span>${n}</h3><dl><dt>What it is</dt><dd>${esc(what)}</dd><dt>How it spreads & works</dt><dd>${esc(spread)}</dd><dt style="color:var(--green)">How to defend</dt><dd>${esc(def)}</dd></dl>
+     ${incs.length?`<dl style="margin-top:18px"><dt>Major incidents</dt>${incs.map(([x,i])=>`<dd><a href="#inc-${i}" data-inc="${i}" style="color:var(--cyan)">${x[0]} · ${esc(x[1])}</a></dd>`).join('')}</dl>`:''}</div>
+    <div class="panel"><h4>Notable ${esc(n.toLowerCase())} families (${fams.length})</h4><ul class="fam">${fams.map(([m,i])=>`<li id="malc-${i}"><b>${esc(m[0])}</b><span>${m[2]}</span><p>${esc(m[3])}</p></li>`).join('')||'<li><p>No families listed yet.</p></li>'}</ul></div>`}
+$('mcats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){mcat=b.dataset.c;drawMcats()}};
+$('mdetail').onclick=e=>{const a=e.target.closest('[data-inc]');if(a){e.preventDefault();goIncident(+a.dataset.inc)}};
+drawMcats();
+const M={q:'',s:2,dir:1};
+function drawMtable(){const list=MALWARE.map((m,i)=>[m,i]).filter(([m])=>!M.q||(m[0]+' '+tname(m[1])+' '+m[3]+' '+m[2]).toLowerCase().includes(M.q))
+  .sort((a,b)=>{const x=M.s===1?tname(a[0][1]):a[0][M.s],y=M.s===1?tname(b[0][1]):b[0][M.s];return (x>y?1:x<y?-1:0)*M.dir});
+  $('mcount').textContent=`${list.length} of ${MALWARE.length} families`;
+  $('mtbody').innerHTML=list.map(([m,i])=>`<tr id="mal-${i}"><td>${esc(m[0])}</td><td>${MCATS[m[1]][1]} ${esc(tname(m[1]))}</td><td class="mono">${m[2]}</td><td>${esc(m[3])}</td></tr>`).join('')}
+$('mq').oninput=e=>{M.q=e.target.value.trim().toLowerCase();drawMtable()};
+document.querySelectorAll('.tbl th[data-s]').forEach(th=>th.onclick=()=>{const s=+th.dataset.s;M.dir=M.s===s?-M.dir:1;M.s=s;drawMtable()});
+drawMtable();
+
+/* ================= INCIDENTS ================= */
+let ift='all';
+function drawInc(){const types=[...new Set(INCIDENTS.map(x=>x[2]))];
+  $('ifilt').innerHTML=`<button class="chip" aria-pressed="${ift==='all'}" data-t="all">All <small>${INCIDENTS.length}</small></button>`+types.map(t=>`<button class="chip" aria-pressed="${ift===t}" data-t="${t}">${tname(t)} <small>${INCIDENTS.filter(x=>x[2]===t).length}</small></button>`).join('');
+  $('tl').innerHTML=INCIDENTS.map((x,i)=>[x,i]).filter(([x])=>ift==='all'||x[2]===ift).sort((a,b)=>a[0][0]-b[0][0]).map(([x,i])=>`<article class="ev" id="inc-${i}"><span class="y">${x[0]}</span><h3>${esc(x[1])}</h3>
+    <div class="meta">${esc(tname(x[2]))} · ${esc(x[3])} · Actor: ${esc(x[4])}</div><p>${esc(x[5])}</p><p class="les">${esc(x[6])}</p></article>`).join('')}
+$('ifilt').onclick=e=>{const b=e.target.closest('[data-t]');if(b){ift=b.dataset.t;drawInc()}};
+drawInc();
+function goIncident(i){ift='all';drawInc();flash($('inc-'+i))}
+
+/* ================= LEARN ================= */
+let lvl=0;
+function drawLearn(){
+  $('ladder').innerHTML=LEVELS.map((n,i)=>`<button aria-pressed="${i===lvl}" data-l="${i}" style="--w:${Math.round((i+1)/LEVELS.length*100)}%"><small>Level ${i}</small><b>${n}</b></button>`).join('');
+  $('lgrid').innerHTML=LEARN.map((x,i)=>[x,i]).filter(([x])=>x[0]===lvl).map(([x,i])=>`<article class="lc" id="lrn-${i}"><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><ul>${x[3].map(k=>`<li>${esc(k)}</li>`).join('')}</ul></article>`).join('')}
+$('ladder').onclick=e=>{const b=e.target.closest('[data-l]');if(b){lvl=+b.dataset.l;drawLearn()}};
+drawLearn();
+function drawGloss(q=''){q=q.toLowerCase();$('glist').innerHTML=GLOSSARY.map((g,i)=>[g,i]).filter(([g])=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q)).sort((a,b)=>a[0][0].localeCompare(b[0][0])).map(([g,i])=>`<div id="gl-${i}"><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join('')||'<p style="color:var(--ink2)">No matching term.</p>'}
+$('glq').oninput=e=>drawGloss(e.target.value.trim());
+drawGloss();
+
+/* ================= CAREERS ================= */
+let trk='all',role=ROLES.findIndex(r=>r[0].startsWith('SOC analyst (Tier 1)'));
+const LCOL=['','#3DFFA2','#00E5FF','#5CC8FF','#FFB020','#FF6B9A','#A78BFA'];
+function drawCareers(){
+  $('tracks').innerHTML=`<button class="chip" aria-pressed="${trk==='all'}" data-t="all">All tracks</button>`+Object.entries(TRACKS).map(([k,n])=>`<button class="chip" aria-pressed="${trk===k}" data-t="${k}">${n}</button>`).join('');
+  $('path').innerHTML=[1,2,3,4,5,6].map(l=>`<div class="col" style="--c:${LCOL[l]}"><h4><span>${l}</span> · ${RLEVELS[l]}</h4>${ROLES.map((r,i)=>[r,i]).filter(([r])=>r[1]===l&&(trk==='all'||r[2]===trk||r[2]==='lead')).map(([r,i])=>`<button class="role" aria-pressed="${i===role}" data-r="${i}" id="role-${i}">${esc(r[0])}<small>${TRACKS[r[2]]}</small></button>`).join('')||'<p style="font-size:13px;color:var(--ink3);padding:4px">—</p>'}</div>`).join('');
+  const r=ROLES[role],next=ROLES.map((x,i)=>[x,i]).filter(([x])=>x[1]>r[1]&&(x[2]===r[2]||x[2]==='lead')).sort((a,b)=>a[0][1]-b[0][1]).slice(0,4);
+  $('rdetail').innerHTML=`<div><h3>${esc(r[0])}</h3><div class="meta">Level ${r[1]} · ${RLEVELS[r[1]]} · ${TRACKS[r[2]]}</div><p>${esc(r[3])}</p></div>
+   <dl><dt>Key skills</dt><dd>${esc(r[4])}</dd><dt>Helpful certifications</dt><dd>${esc(r[5])}</dd>${next.length?`<dt>Where it can lead</dt><dd>${next.map(([x,i])=>`<a href="#careers" data-r="${i}" style="color:var(--cyan)">${esc(x[0])}</a>`).join(' → ')}</dd>`:''}</dl>`}
+$('tracks').onclick=e=>{const b=e.target.closest('[data-t]');if(b){trk=b.dataset.t;drawCareers()}};
+$('path').onclick=e=>{const b=e.target.closest('[data-r]');if(b){role=+b.dataset.r;drawCareers()}};
+$('rdetail').onclick=e=>{const a=e.target.closest('[data-r]');if(a){e.preventDefault();role=+a.dataset.r;trk='all';drawCareers();flash($('role-'+role))}};
+drawCareers();
+
+/* ================= SERVICES + REQUEST ================= */
+const picked=new Set();
+function drawServices(){$('sgroups').innerHTML=Object.entries(SVC_GROUPS).map(([g,[n,ic]])=>`<div class="sg"><h3>${ic} ${n} <small>${SERVICES.filter(s=>s[0]===g).length} services</small></h3><div class="sgrid">${SERVICES.map((s,i)=>[s,i]).filter(([s])=>s[0]===g).map(([s,i])=>`<div class="svc ${picked.has(i)?'on':''}" id="svc-${i}"><b>${esc(s[1])}</b><p>${esc(s[2])}</p><button data-s="${i}">${picked.has(i)?'✓ Added':'+ Add to request'}</button></div>`).join('')}</div></div>`).join('');
+  $('reqbar').classList.toggle('show',picked.size>0);$('reqtxt').textContent=`${picked.size} service${picked.size===1?'':'s'} in your request`}
+$('sgroups').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;picked.has(i)?picked.delete(i):picked.add(i);drawServices()};
+drawServices();
+function openReq(){$('dsub').textContent=picked.size?'Services you selected:':'Tell us what you need and we\'ll get back to you.';$('dlist').innerHTML=[...picked].map(i=>`<li>${esc(SERVICES[i][1])}</li>`).join('');$('dlg').showModal()}
+$('reqOpen').onclick=$('talk').onclick=openReq;$('ftalk').onclick=e=>{e.preventDefault();openReq()};$('dx').onclick=()=>$('dlg').close();
+function reqText(){return ['Hello Sentinel Labs,','','I would like a proposal for:',...(picked.size?[...picked].map(i=>'- '+SERVICES[i][1]):['- (to discuss)']),'','Name: '+$('dn').value.trim(),'Organisation: '+$('do').value.trim(),...($('dm').value.trim()?['','Details: '+$('dm').value.trim()]:[])].join('\n')}
+$('dEmail').onclick=()=>{location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent('Proposal request'+($('do').value.trim()?' – '+$('do').value.trim():''))}&body=${encodeURIComponent(reqText())}`};
+$('dWa').onclick=()=>{const n=CONTACT.whatsapp.replace(/\D/g,''),ok=n.length>=9&&!/X/i.test(CONTACT.whatsapp);window.open(`https://wa.me/${ok?n:''}?text=${encodeURIComponent(reqText())}`,'_blank','noopener')};
+
+/* ================= TOOLS (all local, nothing sent) ================= */
+const COMMON=['password','123456','12345678','qwerty','abc123','letmein','admin','welcome','iloveyou','monkey','dragon','football','sunshine','princess','111111','123123','000000','passw0rd','password1','qwerty123','srilanka','colombo','kandy'];
+function fmtTime(s){if(s<1)return 'instantly';const u=[['years',31557600],['days',86400],['hours',3600],['minutes',60],['seconds',1]];if(s>31557600*1e9)return 'longer than the age of the universe';for(const [n,v] of u)if(s>=v){const x=s/v;const r=Math.round(x);return (x>=1e6?x.toExponential(1):r.toLocaleString())+' '+(r===1?n.slice(0,-1):n)}return 'seconds'}
+$('pw').oninput=e=>{const p=e.target.value;if(!p){$('pwo').textContent='Waiting for input…';$('pwm').style.width='0';return}
+  const low=p.toLowerCase(),notes=[];let cs=0;if(/[a-z]/.test(p))cs+=26;if(/[A-Z]/.test(p))cs+=26;if(/\d/.test(p))cs+=10;if(/[^\w\s]|_/.test(p))cs+=33;if(/\s/.test(p))cs+=1;if(/[^\x00-\x7F]/.test(p))cs+=100;
+  /* Attackers try dictionary words with common substitutions (Tr0ub4dor → troubador), so word-like runs of 4+ letters
+     are scored as one dictionary word (~17 bits) plus a little for each variation, instead of per character. */
+  const leet={'0':'o','1':'l','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i'};
+  const per=Math.log2(Math.max(cs,2));let bits=0,i=0;
+  while(i<p.length){let j=i,w='',vars=0;while(j<p.length){const ch=p[j],l=leet[ch]||ch;if(!/[a-z]/i.test(l))break;if(leet[ch]||/[A-Z]/.test(ch))vars++;w+=l;j++}
+    if(w.length>=4){bits+=17*Math.max(1,Math.ceil((w.length-2)/7))+vars*1.5;i=j}else{bits+=per;i++}}
+  if(COMMON.some(c=>low.includes(c))){bits=Math.min(bits,12);notes.push('contains a very common password')}
+  if(/(.)\1{2,}/.test(p)){bits*=.75;notes.push('repeated characters')}
+  if(/(0123|1234|2345|3456|4567|5678|6789|abcd|qwer|asdf)/i.test(p)){bits*=.75;notes.push('keyboard or number sequence')}
+  if(/(19|20)\d{2}$/.test(p)){bits*=.85;notes.push('ends with a year')}
+  const secs=Math.pow(2,bits)/1e10/2,pct=Math.min(100,bits/100*100),col=bits<36?'#FF3B5C':bits<60?'#FFB020':bits<80?'#00E5FF':'#3DFFA2';
+  $('pwm').style.width=pct+'%';$('pwm').style.background=col;
+  $('pwo').innerHTML=`<span style="color:${col}">${bits<36?'Weak':bits<60?'Fair':bits<80?'Strong':'Very strong'}</span> · ~${Math.round(bits)} bits · cracked ${fmtTime(secs)}${notes.length?'<br>⚠ '+notes.join(', '):''}<br>Tip: a passphrase of 4–5 random words is strong and easy to remember.`};
+async function doHash(){const t=$('hin').value;if(!(window.crypto&&crypto.subtle)){$('hout').textContent='Hashing needs a secure (https) page.';return}
+  const enc=new TextEncoder().encode(t),hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const [a,b]=await Promise.all([crypto.subtle.digest('SHA-256',enc),crypto.subtle.digest('SHA-1',enc)]);
+  $('hout').innerHTML=`<b style="color:var(--green)">SHA-256</b> ${hx(a)}<br><b style="color:var(--amber)">SHA-1</b> ${hx(b)} <span style="color:var(--ink3)">(broken for collisions; shown for learning)</span>`}
+$('hin').oninput=doHash;doHash();
+document.querySelector('.tool .row').parentElement.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const t=$('ein').value;let o='';
+  try{if(b.dataset.e==='b64e')o=btoa(unescape(encodeURIComponent(t)));if(b.dataset.e==='b64d')o=decodeURIComponent(escape(atob(t.trim())));if(b.dataset.e==='urle')o=encodeURIComponent(t);if(b.dataset.e==='urld')o=decodeURIComponent(t)}catch(err){o='⚠ That isn\'t valid input for this decoder.'}
+  $('eout').textContent=o});
+
+/* ================= GLOBAL SEARCH ================= */
+const IDX=[];
+ATTACKS.forEach((a,i)=>IDX.push({t:'Attack',n:a[0],s:a[3],b:a[4]+' '+a[5]+' '+DOMAINS[a[1]][0],go:()=>{A.dom='all';A.lv=0;A.q='';$('aq').value='';A.limit=Math.max(24,ATTACKS.length);drawAttacks();const d=$('atk-'+i);d.open=true;flash(d)}}));
+Object.entries(MCATS).forEach(([k,m])=>IDX.push({t:'Malware type',n:m[0],s:m[2],b:m[3]+' '+m[4],go:()=>{mcat=k;drawMcats();flash($('mdetail').firstElementChild)}}));
+MALWARE.forEach((m,i)=>IDX.push({t:'Malware',n:m[0],s:`${m[2]} · ${tname(m[1])} · ${m[3]}`,b:m[3],go:()=>{mcat=m[1];drawMcats();flash($('malc-'+i))}}));
+INCIDENTS.forEach((x,i)=>IDX.push({t:'Incident',n:`${x[1]} (${x[0]})`,s:x[5],b:x[3]+' '+x[4]+' '+x[6],go:()=>goIncident(i)}));
+LEARN.forEach((x,i)=>IDX.push({t:'Learn',n:x[1],s:x[2],b:x[3].join(' '),go:()=>{lvl=x[0];drawLearn();flash($('lrn-'+i))}}));
+GLOSSARY.forEach((g,i)=>IDX.push({t:'Glossary',n:g[0],s:g[1],b:'',go:()=>{$('glq').value='';drawGloss();flash($('gl-'+i))}}));
+ROLES.forEach((r,i)=>IDX.push({t:'Career',n:r[0],s:r[3],b:r[4]+' '+r[5]+' '+TRACKS[r[2]],go:()=>{trk='all';role=i;drawCareers();flash($('role-'+i))}}));
+SERVICES.forEach((s,i)=>IDX.push({t:'Service',n:s[1],s:s[2],b:SVC_GROUPS[s[0]][0],go:()=>flash($('svc-'+i))}));
+IDX.forEach(x=>{x.ln=x.n.toLowerCase();x.all=(x.n+' '+x.s+' '+x.b).toLowerCase()});
+let sel=-1,hits=[];
+function runSearch(q){q=q.trim().toLowerCase();const box=$('gres');if(!q){box.classList.remove('open');return}
+  const words=q.split(/\s+/);
+  hits=IDX.map(x=>{if(!words.every(w=>x.all.includes(w)))return null;let sc=0;if(x.ln===q)sc+=100;if(x.ln.startsWith(q))sc+=40;if(x.ln.includes(q))sc+=20;words.forEach(w=>{if(x.ln.includes(w))sc+=6});if(x.t==='Glossary'||x.t==='Malware type')sc+=3;return [sc,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,14).map(h=>h[1]);
+  sel=-1;box.innerHTML=hits.length?hits.map((h,i)=>`<button role="option" data-i="${i}"><span class="t">${h.t}</span><span><b>${esc(h.n)}</b><small>${esc(h.s)}</small></span></button>`).join(''):`<div class="none">No results for “${esc(q)}”. Try a simpler word, like “phishing” or “worm”.</div>`;
+  box.classList.add('open')}
+function choose(i){const h=hits[i];if(!h)return;$('gres').classList.remove('open');h.go()}
+$('gq').oninput=e=>runSearch(e.target.value);
+$('gq').onkeydown=e=>{const b=$('gres').querySelectorAll('button');if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,b.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0)}else if(e.key==='Enter'){choose(sel<0?0:sel);return}else if(e.key==='Escape'){$('gres').classList.remove('open');return}else return;b.forEach((x,i)=>x.classList.toggle('act',i===sel));b[sel]&&b[sel].scrollIntoView({block:'nearest'})};
+$('gres').onclick=e=>{const b=e.target.closest('[data-i]');if(b)choose(+b.dataset.i)};
+document.addEventListener('click',e=>{if(!e.target.closest('.gsearch'))$('gres').classList.remove('open')});
+document.querySelector('.try').onclick=e=>{const b=e.target.closest('button');if(b){$('gq').value=b.textContent;runSearch(b.textContent);$('gq').focus()}};
+addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();$('gq').focus()}});
+
+/* ================= SIMULATED THREAT MAP ================= */
+(function(){
+  const cv=$('mapc'),ctx=cv.getContext('2d'),rows=MAP.rows.split('|').map(r=>{const runs=r.split('.').map(x=>parseInt(x,36)),out=[];let v=0;runs.forEach(n=>{for(let k=0;k<n;k++)out.push(v);v^=1});return out});
+  const NR=rows.length,NC=MAP.cols;
+  const CITIES=[['New York','USA',40.7,-74],['Washington','USA',38.9,-77],['San Francisco','USA',37.8,-122.4],['Chicago','USA',41.9,-87.6],['Toronto','Canada',43.7,-79.4],['Mexico City','Mexico',19.4,-99.1],['São Paulo','Brazil',-23.5,-46.6],['Buenos Aires','Argentina',-34.6,-58.4],['Bogotá','Colombia',4.7,-74.1],['London','UK',51.5,-0.1],['Paris','France',48.9,2.35],['Frankfurt','Germany',50.1,8.7],['Amsterdam','Netherlands',52.4,4.9],['Stockholm','Sweden',59.3,18.1],['Madrid','Spain',40.4,-3.7],['Moscow','Russia',55.8,37.6],['Kyiv','Ukraine',50.45,30.5],['Istanbul','Türkiye',41,29],['Tel Aviv','Israel',32.1,34.8],['Tehran','Iran',35.7,51.4],['Dubai','UAE',25.2,55.3],['Riyadh','Saudi Arabia',24.7,46.7],['Cairo','Egypt',30,31.2],['Lagos','Nigeria',6.5,3.4],['Nairobi','Kenya',-1.3,36.8],['Johannesburg','South Africa',-26.2,28],['Mumbai','India',19.1,72.9],['Delhi','India',28.6,77.2],['Bengaluru','India',12.97,77.6],['Colombo','Sri Lanka',6.93,79.86],['Singapore','Singapore',1.35,103.8],['Jakarta','Indonesia',-6.2,106.8],['Bangkok','Thailand',13.75,100.5],['Hong Kong','China',22.3,114.2],['Beijing','China',39.9,116.4],['Shanghai','China',31.2,121.5],['Seoul','South Korea',37.6,127],['Pyongyang','North Korea',39,125.75],['Tokyo','Japan',35.7,139.7],['Sydney','Australia',-33.9,151.2],['Melbourne','Australia',-37.8,145]];
+  const TYPES=[['Malware','#FF3B5C'],['Phishing','#FFB020'],['DDoS','#A78BFA'],['Exploit','#00E5FF'],['Brute force','#3DFFA2'],['Ransomware','#FF7AB6']];
+  const on=TYPES.map(()=>true),cnt=TYPES.map(()=>0);let total=0;
+  $('legend').innerHTML=TYPES.map(([n,c],i)=>`<button aria-pressed="true" data-i="${i}"><i style="background:${c}"></i>${n}</button>`).join('');
+  $('legend').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;on[i]=!on[i];b.setAttribute('aria-pressed',on[i])};
+  let W,H,s,ox,oy,dpr,base;
+  function layout(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;
+    s=Math.min(W/NC,H/NR);ox=(W-NC*s)/2;oy=(H-NR*s)/2+s*.5;
+    base=document.createElement('canvas');base.width=W*dpr;base.height=H*dpr;const b=base.getContext('2d');b.scale(dpr,dpr);
+    const r=Math.max(.6,s*.32);b.fillStyle='rgba(0,229,255,.32)';
+    for(let y=0;y<NR;y++)for(let x=0;x<NC;x++)if(rows[y][x]){b.beginPath();b.arc(ox+x*s+s/2,oy+y*s,r,0,7);b.fill()}
+    CITIES.forEach(c=>{const [x,y]=P(c[2],c[3]);b.fillStyle='rgba(230,241,255,.75)';b.beginPath();b.arc(x,y,1.6,0,7);b.fill()})}
+  const P=(lat,lon)=>[ox+(lon-MAP.lon0)/MAP.step*s,oy+(MAP.lat0-lat)/MAP.step*s];
+  const arcs=[],rings=[];
+  function spawn(){const act=TYPES.map((t,i)=>i).filter(i=>on[i]);if(!act.length)return;const ti=act[Math.floor(Math.random()*act.length)];
+    let a=CITIES[Math.floor(Math.random()*CITIES.length)],b=a;while(b===a)b=CITIES[Math.floor(Math.random()*CITIES.length)];
+    const [x1,y1]=P(a[2],a[3]),[x2,y2]=P(b[2],b[3]),d=Math.hypot(x2-x1,y2-y1);
+    arcs.push({x1,y1,x2,y2,cx:(x1+x2)/2,cy:(y1+y2)/2-d*.38,t:0,sp:.9/(50+d*.25),c:TYPES[ti][1],ti,b});
+    cnt[ti]++;total++;
+    if(total%3===0){const li=document.createElement('li'),now=new Date();li.innerHTML=`<span>${now.toTimeString().slice(0,8)}</span><span><b style="color:${TYPES[ti][1]}">${TYPES[ti][0]}</b> ${esc(a[1])} → ${esc(b[1])}</span>`;$('feed').prepend(li);while($('feed').children.length>12)$('feed').lastChild.remove()}}
+  function q(a,t){const u=1-t;return [u*u*a.x1+2*u*t*a.cx+t*t*a.x2,u*u*a.y1+2*u*t*a.cy+t*t*a.y2]}
+  let vis=false,last=0,acc=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches,rate=still?900:140;
+  function frame(ts){if(!vis){requestAnimationFrame(frame);return}const dt=Math.min(64,ts-(last||ts));last=ts;acc+=dt;while(acc>rate){acc-=rate;spawn()}
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(base,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineCap='round';
+    for(let k=arcs.length-1;k>=0;k--){const a=arcs[k];a.t+=a.sp*dt;const head=Math.min(a.t,1),tail=Math.max(0,a.t-.35);
+      for(let j=0;j<14;j++){const t0=tail+(head-tail)*j/14,t1=tail+(head-tail)*(j+1)/14,[px,py]=q(a,t0),[qx,qy]=q(a,t1);ctx.strokeStyle=a.c;ctx.globalAlpha=(j+1)/14*(a.t>1?Math.max(0,1-(a.t-1)/.35):1);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(qx,qy);ctx.stroke()}
+      if(a.t<1){const [hx,hy]=q(a,head);ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.shadowColor=a.c;ctx.shadowBlur=10;ctx.beginPath();ctx.arc(hx,hy,2.2,0,7);ctx.fill();ctx.shadowBlur=0}
+      else if(!a.hit){a.hit=1;rings.push({x:a.x2,y:a.y2,c:a.c,r:0})}
+      if(a.t>1.35)arcs.splice(k,1)}
+    for(let k=rings.length-1;k>=0;k--){const r=rings[k];r.r+=dt*.03;ctx.globalAlpha=Math.max(0,1-r.r/16);ctx.strokeStyle=r.c;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,7);ctx.stroke();if(r.r>16)rings.splice(k,1)}
+    ctx.globalAlpha=1;
+    if(Math.round(ts/250)%2===0)$('ctr').innerHTML=`<div style="grid-column:1/-1"><b style="color:var(--cyan);font-size:26px">${total.toLocaleString()}</b>simulated events</div>`+TYPES.map(([n,c],i)=>`<div><b style="color:${c}">${cnt[i].toLocaleString()}</b>${n}</div>`).join('');
+    requestAnimationFrame(frame)}
+  layout();addEventListener('resize',()=>{layout();arcs.length=0;rings.length=0});
+  let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting;vis=inView&&!document.hidden;last=0},{threshold:.05}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{vis=inView&&!document.hidden;last=0});
+  for(let i=0;i<12;i++)spawn();
+  requestAnimationFrame(frame)})();
+
+</script>
+</body>
+</html>
